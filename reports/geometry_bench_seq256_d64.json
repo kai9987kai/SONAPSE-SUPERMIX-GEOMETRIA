@@ -1,0 +1,33 @@
+{
+ "seq": 256,
+ "d": 64,
+ "batch": 8,
+ "threads": 4,
+ "rows": {
+  "grassmann_full_r8": {
+   "params": 10632,
+   "ms_per_forward": 4.047,
+   "macs_per_token_est": 16096
+  },
+  "grassmann_full_r16": {
+   "params": 17040,
+   "ms_per_forward": 8.671,
+   "macs_per_token_est": 40896
+  },
+  "grassmann_factorised_r16_k16": {
+   "params": 10896,
+   "ms_per_forward": 2.55,
+   "macs_per_token_est": 17536
+  },
+  "grassmann_factorised_r32_k32": {
+   "params": 14496,
+   "ms_per_forward": 2.663,
+   "macs_per_token_est": 35072
+  },
+  "causal_attention_4h": {
+   "params": 16640,
+   "ms_per_forward": 2.026,
+   "macs_per_token_est": 32768.0
+  }
+ }
+}

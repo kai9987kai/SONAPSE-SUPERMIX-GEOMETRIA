@@ -1,0 +1,884 @@
+{
+ "compression": {
+  "model": "pico1_teacher.pico",
+  "split": "dev",
+  "n": 512,
+  "seed": 0,
+  "matrices": {
+   "w_ih": {
+    "shape": [
+     768,
+     55
+    ],
+    "params": 42240,
+    "stable_rank": 4.197110452602102,
+    "sigma_max": 24.235419150106463,
+    "sigma_min": 1.090204794193778,
+    "energy@1": 0.23825915741150563,
+    "energy@2": 0.3067929504561644,
+    "energy@4": 0.42287977401485677,
+    "energy@8": 0.5871605272573455,
+    "energy@16": 0.7534425759493064,
+    "energy@32": 0.9156969999073358
+   },
+   "w_hh": {
+    "shape": [
+     768,
+     256
+    ],
+    "params": 196608,
+    "stable_rank": 4.648616475478541,
+    "sigma_max": 23.010207889312596,
+    "sigma_min": 0.635004838098515,
+    "energy@1": 0.21511776789395332,
+    "energy@2": 0.2689638218682804,
+    "energy@4": 0.36420274615399645,
+    "energy@8": 0.481068428735805,
+    "energy@16": 0.6082738031841498,
+    "energy@32": 0.7332375684576168,
+    "energy@64": 0.8436234733764991
+   }
+  },
+  "rows": [
+   {
+    "method": "source .pico (INT4 QAT, as released)",
+    "bytes": 129896,
+    "wins": 426,
+    "n": 512,
+    "success": 0.83203125,
+    "wilson95": [
+     0.7972032839446586,
+     0.8619139586619304
+    ]
+   },
+   {
+    "method": "int8_row",
+    "bytes": 246936,
+    "matrix_payload_bytes": 241920,
+    "effective_bpw_matrices": 8.102893890675242,
+    "wins": 426,
+    "n": 512,
+    "success": 0.83203125,
+    "wilson95": [
+     0.7972032839446586,
+     0.8619139586619304
+    ],
+    "paired_vs_source": {
+     "source_only": 2,
+     "variant_only": 2,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.005392908307190276,
+      "energy_retention": 0.9999709165399903
+     },
+     "w_hh": {
+      "rel_err": 0.00634640781814381,
+      "energy_retention": 0.9999597231078058
+     }
+    },
+    "build_eval_s": 0.72,
+    "file": "artifacts/campaign_c/pico1_teacher.int8_row.gmtr"
+   },
+   {
+    "method": "int4_row",
+    "bytes": 127512,
+    "matrix_payload_bytes": 122496,
+    "effective_bpw_matrices": 4.102893890675241,
+    "wins": 427,
+    "n": 512,
+    "success": 0.833984375,
+    "wilson95": [
+     0.7992907908634934,
+     0.8637036119937225
+    ],
+    "paired_vs_source": {
+     "source_only": 1,
+     "variant_only": 2,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.0,
+      "energy_retention": 1.0
+     },
+     "w_hh": {
+      "rel_err": 0.0,
+      "energy_retention": 1.0
+     }
+    },
+    "build_eval_s": 0.78,
+    "file": "artifacts/campaign_c/pico1_teacher.int4_row.gmtr"
+   },
+   {
+    "method": "int3_row",
+    "bytes": 97648,
+    "matrix_payload_bytes": 92640,
+    "effective_bpw_matrices": 3.102893890675241,
+    "wins": 227,
+    "n": 512,
+    "success": 0.443359375,
+    "wilson95": [
+     0.40090891513240545,
+     0.4866534375994116
+    ],
+    "paired_vs_source": {
+     "source_only": 216,
+     "variant_only": 17,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.26475923254321926,
+      "energy_retention": 0.9299025487831256
+     },
+     "w_hh": {
+      "rel_err": 0.3065910109624101,
+      "energy_retention": 0.9060019519970474
+     }
+    },
+    "build_eval_s": 0.82,
+    "file": "artifacts/campaign_c/pico1_teacher.int3_row.gmtr"
+   },
+   {
+    "method": "int2_row",
+    "bytes": 67792,
+    "matrix_payload_bytes": 62784,
+    "effective_bpw_matrices": 2.102893890675241,
+    "wins": 15,
+    "n": 512,
+    "success": 0.029296875,
+    "wilson95": [
+     0.017833269948400853,
+     0.0477711096504935
+    ],
+    "paired_vs_source": {
+     "source_only": 413,
+     "variant_only": 2,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.684081568068801,
+      "energy_retention": 0.5320324082285304
+     },
+     "w_hh": {
+      "rel_err": 0.8063117716673135,
+      "energy_retention": 0.3498613268707179
+     }
+    },
+    "build_eval_s": 0.77,
+    "file": "artifacts/campaign_c/pico1_teacher.int2_row.gmtr"
+   },
+   {
+    "method": "ternary_row",
+    "bytes": 67800,
+    "matrix_payload_bytes": 62784,
+    "effective_bpw_matrices": 2.102893890675241,
+    "wins": 249,
+    "n": 512,
+    "success": 0.486328125,
+    "wilson95": [
+     0.44329802128893525,
+     0.5295618569566757
+    ],
+    "paired_vs_source": {
+     "source_only": 190,
+     "variant_only": 13,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.44864529409367976,
+      "energy_retention": 0.7987174000875956
+     },
+     "w_hh": {
+      "rel_err": 0.43025169350643416,
+      "energy_retention": 0.8148834802348455
+     }
+    },
+    "build_eval_s": 0.74,
+    "file": "artifacts/campaign_c/pico1_teacher.ternary_row.gmtr"
+   },
+   {
+    "method": "binary_row",
+    "bytes": 37936,
+    "matrix_payload_bytes": 32928,
+    "effective_bpw_matrices": 1.1028938906752412,
+    "wins": 0,
+    "n": 512,
+    "success": 0.0,
+    "wilson95": [
+     0.0,
+     0.007446975839489446
+    ],
+    "paired_vs_source": {
+     "source_only": 426,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6650180303158458,
+      "energy_retention": 0.5577510193548326
+     },
+     "w_hh": {
+      "rel_err": 0.6206804221759512,
+      "energy_retention": 0.614755813527483
+     }
+    },
+    "build_eval_s": 0.82,
+    "file": "artifacts/campaign_c/pico1_teacher.binary_row.gmtr"
+   },
+   {
+    "method": "bf16_none",
+    "bytes": 12692,
+    "matrix_payload_bytes": 7452,
+    "effective_bpw_matrices": 0.24959807073954984,
+    "wins": 1,
+    "n": 512,
+    "success": 0.001953125,
+    "wilson95": [
+     0.000344857757734943,
+     0.010979278332381498
+    ],
+    "paired_vs_source": {
+     "source_only": 425,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7845440568022164,
+      "energy_retention": 0.38449062293632075
+     },
+     "w_hh": {
+      "rel_err": 0.8326644776317127,
+      "energy_retention": 0.30666986769030724
+     }
+    },
+    "build_eval_s": 0.79,
+    "file": "artifacts/campaign_c/pico1_teacher.bf16_none.gmtr"
+   },
+   {
+    "method": "bf16_random",
+    "bytes": 12692,
+    "matrix_payload_bytes": 7452,
+    "effective_bpw_matrices": 0.24959807073954984,
+    "wins": 0,
+    "n": 512,
+    "success": 0.0,
+    "wilson95": [
+     0.0,
+     0.007446975839489446
+    ],
+    "paired_vs_source": {
+     "source_only": 426,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7842419126811998,
+      "energy_retention": 0.3849646223941334
+     },
+     "w_hh": {
+      "rel_err": 0.8347611088921097,
+      "energy_retention": 0.3031738910812153
+     }
+    },
+    "build_eval_s": 0.79,
+    "file": "artifacts/campaign_c/pico1_teacher.bf16_random.gmtr"
+   },
+   {
+    "method": "bf16_itq",
+    "bytes": 12692,
+    "matrix_payload_bytes": 7452,
+    "effective_bpw_matrices": 0.24959807073954984,
+    "wins": 7,
+    "n": 512,
+    "success": 0.013671875,
+    "wilson95": [
+     0.006638096955899137,
+     0.027949000637979265
+    ],
+    "paired_vs_source": {
+     "source_only": 420,
+     "variant_only": 1,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7599644434968755,
+      "energy_retention": 0.4224540446204841
+     },
+     "w_hh": {
+      "rel_err": 0.8115783315901554,
+      "energy_retention": 0.34134061169333973
+     }
+    },
+    "build_eval_s": 0.83,
+    "file": "artifacts/campaign_c/pico1_teacher.bf16_itq.gmtr"
+   },
+   {
+    "method": "bf32_none",
+    "bytes": 16458,
+    "matrix_payload_bytes": 11210,
+    "effective_bpw_matrices": 0.3754689174705252,
+    "wins": 6,
+    "n": 512,
+    "success": 0.01171875,
+    "wilson95": [
+     0.005381571665314283,
+     0.02532836567793713
+    ],
+    "paired_vs_source": {
+     "source_only": 420,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7508298089298645,
+      "energy_retention": 0.43625459802234323
+     },
+     "w_hh": {
+      "rel_err": 0.8086078554050169,
+      "energy_retention": 0.34615333617729926
+     }
+    },
+    "build_eval_s": 0.81,
+    "file": "artifacts/campaign_c/pico1_teacher.bf32_none.gmtr"
+   },
+   {
+    "method": "bf32_random",
+    "bytes": 16458,
+    "matrix_payload_bytes": 11210,
+    "effective_bpw_matrices": 0.3754689174705252,
+    "wins": 1,
+    "n": 512,
+    "success": 0.001953125,
+    "wilson95": [
+     0.000344857757734943,
+     0.010979278332381498
+    ],
+    "paired_vs_source": {
+     "source_only": 425,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7417557791474801,
+      "energy_retention": 0.4497983641013146
+     },
+     "w_hh": {
+      "rel_err": 0.7953158072811307,
+      "energy_retention": 0.3674727666887635
+     }
+    },
+    "build_eval_s": 0.79,
+    "file": "artifacts/campaign_c/pico1_teacher.bf32_random.gmtr"
+   },
+   {
+    "method": "bf32_itq",
+    "bytes": 16458,
+    "matrix_payload_bytes": 11210,
+    "effective_bpw_matrices": 0.3754689174705252,
+    "wins": 1,
+    "n": 512,
+    "success": 0.001953125,
+    "wilson95": [
+     0.000344857757734943,
+     0.010979278332381498
+    ],
+    "paired_vs_source": {
+     "source_only": 425,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6921850623357457,
+      "energy_retention": 0.5208798394792598
+     },
+     "w_hh": {
+      "rel_err": 0.7641443748253651,
+      "energy_retention": 0.4160833744227518
+     }
+    },
+    "build_eval_s": 0.88,
+    "file": "artifacts/campaign_c/pico1_teacher.bf32_itq.gmtr"
+   },
+   {
+    "method": "bf64_none",
+    "bytes": 23032,
+    "matrix_payload_bytes": 17783,
+    "effective_bpw_matrices": 0.5956256698821008,
+    "wins": 4,
+    "n": 512,
+    "success": 0.0078125,
+    "wilson95": [
+     0.003042201908536067,
+     0.019913414933461354
+    ],
+    "paired_vs_source": {
+     "source_only": 422,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7425510184056215,
+      "energy_retention": 0.44861798506477424
+     },
+     "w_hh": {
+      "rel_err": 0.7846132905788405,
+      "energy_retention": 0.38438198424704384
+     }
+    },
+    "build_eval_s": 0.81,
+    "file": "artifacts/campaign_c/pico1_teacher.bf64_none.gmtr"
+   },
+   {
+    "method": "bf64_random",
+    "bytes": 23040,
+    "matrix_payload_bytes": 17783,
+    "effective_bpw_matrices": 0.5956256698821008,
+    "wins": 7,
+    "n": 512,
+    "success": 0.013671875,
+    "wilson95": [
+     0.006638096955899137,
+     0.027949000637979265
+    ],
+    "paired_vs_source": {
+     "source_only": 420,
+     "variant_only": 1,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6976647439554505,
+      "energy_retention": 0.5132639050415757
+     },
+     "w_hh": {
+      "rel_err": 0.7558033513096252,
+      "energy_retention": 0.4287612941491393
+     }
+    },
+    "build_eval_s": 0.81,
+    "file": "artifacts/campaign_c/pico1_teacher.bf64_random.gmtr"
+   },
+   {
+    "method": "bf64_itq",
+    "bytes": 23032,
+    "matrix_payload_bytes": 17783,
+    "effective_bpw_matrices": 0.5956256698821008,
+    "wins": 16,
+    "n": 512,
+    "success": 0.03125,
+    "wilson95": [
+     0.01932548425408926,
+     0.05015605559543209
+    ],
+    "paired_vs_source": {
+     "source_only": 410,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6327041606042139,
+      "energy_retention": 0.5996854451541171
+     },
+     "w_hh": {
+      "rel_err": 0.7021521145053582,
+      "energy_retention": 0.5069824080956542
+     }
+    },
+    "build_eval_s": 0.91,
+    "file": "artifacts/campaign_c/pico1_teacher.bf64_itq.gmtr"
+   },
+   {
+    "method": "bf128_none",
+    "bytes": 31360,
+    "matrix_payload_bytes": 26103,
+    "effective_bpw_matrices": 0.8742966237942122,
+    "wins": 3,
+    "n": 512,
+    "success": 0.005859375,
+    "wilson95": [
+     0.0019946757766868117,
+     0.017083780814683612
+    ],
+    "paired_vs_source": {
+     "source_only": 423,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7425510184056215,
+      "energy_retention": 0.44861798506477424
+     },
+     "w_hh": {
+      "rel_err": 0.7637364133704834,
+      "energy_retention": 0.4167066908919901
+     }
+    },
+    "build_eval_s": 0.83,
+    "file": "artifacts/campaign_c/pico1_teacher.bf128_none.gmtr"
+   },
+   {
+    "method": "bf128_random",
+    "bytes": 31360,
+    "matrix_payload_bytes": 26103,
+    "effective_bpw_matrices": 0.8742966237942122,
+    "wins": 12,
+    "n": 512,
+    "success": 0.0234375,
+    "wilson95": [
+     0.01345711861067402,
+     0.04051578023633935
+    ],
+    "paired_vs_source": {
+     "source_only": 414,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6976647439554505,
+      "energy_retention": 0.5132639050415757
+     },
+     "w_hh": {
+      "rel_err": 0.7200319630661264,
+      "energy_retention": 0.48155397216314033
+     }
+    },
+    "build_eval_s": 0.88,
+    "file": "artifacts/campaign_c/pico1_teacher.bf128_random.gmtr"
+   },
+   {
+    "method": "bf128_itq",
+    "bytes": 31360,
+    "matrix_payload_bytes": 26103,
+    "effective_bpw_matrices": 0.8742966237942122,
+    "wins": 13,
+    "n": 512,
+    "success": 0.025390625,
+    "wilson95": [
+     0.01489739819230184,
+     0.04295266090533853
+    ],
+    "paired_vs_source": {
+     "source_only": 413,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.6327041606042139,
+      "energy_retention": 0.5996854451541171
+     },
+     "w_hh": {
+      "rel_err": 0.637644132470594,
+      "energy_retention": 0.5934099603258236
+     }
+    },
+    "build_eval_s": 1.15,
+    "file": "artifacts/campaign_c/pico1_teacher.bf128_itq.gmtr"
+   },
+   {
+    "method": "bf16_itq_ref",
+    "bytes": 12700,
+    "matrix_payload_bytes": 7452,
+    "effective_bpw_matrices": 0.24959807073954984,
+    "wins": 4,
+    "n": 512,
+    "success": 0.0078125,
+    "wilson95": [
+     0.003042201908536067,
+     0.019913414933461354
+    ],
+    "paired_vs_source": {
+     "source_only": 422,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.7502146349934249,
+      "energy_retention": 0.4371780014416823
+     },
+     "w_hh": {
+      "rel_err": 0.803595276274039,
+      "energy_retention": 0.354234631950051
+     }
+    },
+    "build_eval_s": 0.8,
+    "file": "artifacts/campaign_c/pico1_teacher.bf16_itq_ref.gmtr"
+   },
+   {
+    "method": "bf32_itq_ref",
+    "bytes": 16458,
+    "matrix_payload_bytes": 11210,
+    "effective_bpw_matrices": 0.3754689174705252,
+    "wins": 2,
+    "n": 512,
+    "success": 0.00390625,
+    "wilson95": [
+     0.0010718890707599668,
+     0.014129407269983468
+    ],
+    "paired_vs_source": {
+     "source_only": 424,
+     "variant_only": 0,
+     "mcnemar_p": [
+      0,
+      1,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.678478747389268,
+      "energy_retention": 0.5396665893410899
+     },
+     "w_hh": {
+      "rel_err": 0.7535168447383123,
+      "energy_retention": 0.4322123646956183
+     }
+    },
+    "build_eval_s": 0.86,
+    "file": "artifacts/campaign_c/pico1_teacher.bf32_itq_ref.gmtr"
+   },
+   {
+    "method": "bf64_itq_ref",
+    "bytes": 23040,
+    "matrix_payload_bytes": 17783,
+    "effective_bpw_matrices": 0.5956256698821008,
+    "wins": 24,
+    "n": 512,
+    "success": 0.046875,
+    "wilson95": [
+     0.03169946058879544,
+     0.06879936126574186
+    ],
+    "paired_vs_source": {
+     "source_only": 403,
+     "variant_only": 1,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.608371440035774,
+      "energy_retention": 0.6298841909487986
+     },
+     "w_hh": {
+      "rel_err": 0.6875355373621679,
+      "energy_retention": 0.527294884864115
+     }
+    },
+    "build_eval_s": 1.0,
+    "file": "artifacts/campaign_c/pico1_teacher.bf64_itq_ref.gmtr"
+   },
+   {
+    "method": "bf32+32_itq_ref",
+    "bytes": 28052,
+    "matrix_payload_bytes": 22420,
+    "effective_bpw_matrices": 0.7509378349410504,
+    "wins": 40,
+    "n": 512,
+    "success": 0.078125,
+    "wilson95": [
+     0.05789550364834875,
+     0.10463788221622047
+    ],
+    "paired_vs_source": {
+     "source_only": 389,
+     "variant_only": 3,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.5050988701290677,
+      "energy_retention": 0.7448751313943391
+     },
+     "w_hh": {
+      "rel_err": 0.6529832718643889,
+      "energy_retention": 0.5736128466652777
+     }
+    },
+    "build_eval_s": 1.17,
+    "file": "artifacts/campaign_c/pico1_teacher.bf32+32_itq_ref.gmtr"
+   },
+   {
+    "method": "bf64+64_itq_ref",
+    "bytes": 41208,
+    "matrix_payload_bytes": 35566,
+    "effective_bpw_matrices": 1.1912513397642015,
+    "wins": 138,
+    "n": 512,
+    "success": 0.26953125,
+    "wilson95": [
+     0.2329182194068081,
+     0.3095768710192065
+    ],
+    "paired_vs_source": {
+     "source_only": 296,
+     "variant_only": 8,
+     "mcnemar_p": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "reconstruction": {
+     "w_ih": {
+      "rel_err": 0.3966235741842635,
+      "energy_retention": 0.8426897404013001
+     },
+     "w_hh": {
+      "rel_err": 0.5538187673468361,
+      "energy_retention": 0.693284772934431
+     }
+    },
+    "build_eval_s": 1.35,
+    "file": "artifacts/campaign_c/pico1_teacher.bf64+64_itq_ref.gmtr"
+   }
+  ]
+ },
+ "students": [
+  {
+   "model": "pico_student_sub5kb.pico",
+   "bytes": 4572,
+   "wins": 287,
+   "n": 512,
+   "success": 0.560546875,
+   "wilson95": [
+    0.5172632018752034,
+    0.6029287658942334
+   ]
+  },
+  {
+   "model": "ascent_micro14_2k5.pico",
+   "bytes": 2480,
+   "wins": 333,
+   "n": 512,
+   "success": 0.650390625,
+   "wilson95": [
+    0.6081055451543409,
+    0.6904357941439376
+   ]
+  },
+  {
+   "model": "ascent_core28_5k.pico",
+   "bytes": 4888,
+   "wins": 374,
+   "n": 512,
+   "success": 0.73046875,
+   "wilson95": [
+    0.6904231289807935,
+    0.7670817805931919
+   ]
+  },
+  {
+   "model": "ascent_plus52_10k.pico",
+   "bytes": 9774,
+   "wins": 399,
+   "n": 512,
+   "success": 0.779296875,
+   "wilson95": [
+    0.7413678899517201,
+    0.81306602588794
+   ]
+  }
+ ]
+}

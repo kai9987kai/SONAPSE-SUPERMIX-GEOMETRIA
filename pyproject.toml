@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonapse-supermix-geometria"
+version = "0.1.0"
+description = "GEOMETRIA: geometric, regulated, cross-architecture adaptive intelligence with extreme latent compression (research platform)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+test = ["pytest>=8", "hypothesis>=6", "torch>=2.2"]
+
+[project.scripts]
+geometria = "geometria.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["geometria*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
