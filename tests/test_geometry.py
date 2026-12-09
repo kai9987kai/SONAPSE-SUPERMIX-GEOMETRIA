@@ -143,3 +143,11 @@ def test_flops_scale_with_rank_and_offsets():
     c = mixer_flops_per_token(64, 8, 4, "full")["total"]
     assert b > a and c > a
     assert mixer_flops_per_token(64, 32, 4, "factorised", 32)["n_features"] == 32
+
+
+def test_symmetric_control_is_symmetric_and_factorised_is_antisymmetric():
+    torch.manual_seed(3)
+    for mode, sign in (("factorised", -1.0), ("symmetric", 1.0)):
+        m = CausalGrassmannMixer(8, r=4, offsets=(1,), mode=mode, k_features=5, normalise=False)
+        u, v = torch.randn(3, 4), torch.randn(3, 4)
+        torch.testing.assert_close(m.pair_features(u, v), sign * m.pair_features(v, u))

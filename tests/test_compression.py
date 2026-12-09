@@ -121,3 +121,10 @@ def test_spectral_metrics():
     assert abs(spectral.stable_rank(W) - 10 / 9) < 1e-12
     assert abs(spectral.energy_at_rank(W, 1) - 0.9) < 1e-12
     assert abs(spectral.hypercube_alignment(np.ones((4, 2))) - 1) < 1e-12
+
+
+def test_mcnemar_counts():
+    from geometria.evaluation.stats import mcnemar_counts
+    assert mcnemar_counts(0, 0) == 1.0
+    assert abs(mcnemar_counts(0, 5) - 2 / 32) < 1e-12
+    assert mcnemar_counts(3, 3) == 1.0

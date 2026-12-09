@@ -29,3 +29,10 @@ Note: ASCENT's `dev`/`validation` sets were used to select the ASCENT finalists,
 * Training: same data, same DAgger rounds, same optimiser budget; 5 seeds each.
 * Primary metric: closed-loop success on `validation` (1,024 layouts), paired by layout.
 * "Grassmann helps" requires a seed-mean improvement of at least 5 percentage points with a paired 95% CI excluding 0. Otherwise the result is reported as null or negative.
+
+### Implementation of the Milestone 2 design (fixed before the full run, 2026-12-09)
+
+* Primary: A = GRU-32 (8,676 params) vs B = GRU-26 + factorised Grassmann read-out over hidden-state history (r = 8, K = 8, offsets 1, 2, 4, 8, gated; 8,538 params, −1.6%). Metric: fp32 closed-loop success on all 1,024 `validation` layouts. Criterion as above.
+* Byte-matched secondary: A2 = GRU-35 (INT8 export 11,312 B) vs B (INT8 export 11,198 B), on INT8 success.
+* Ablations (secondary): C = B with symmetric features (same params) to test antisymmetry; D = GRU-25 + full Plücker read-out (28 coordinates, 8,462 params).
+* Training: BC + DAgger, MapperExpert labels, 6 rounds × 768 `train` episodes, 12 epochs/round, Adam 3e-3, batch 64, at most 4,000 episodes kept. Training seed s uses the same expert-data seed blocks in every arm. Final-round model, no early stopping. Seeds 0–4.

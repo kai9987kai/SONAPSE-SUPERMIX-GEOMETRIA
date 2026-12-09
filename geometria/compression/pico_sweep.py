@@ -18,7 +18,8 @@ import numpy as np
 from ..baselines import rollout
 from ..baselines.ascent_vendor import pico
 from ..baselines.ascent_vendor.policy import GRUAgent
-from ..baselines.ascent_vendor.stats import mcnemar_exact, wilson
+from ..baselines.ascent_vendor.stats import wilson
+from ..evaluation.stats import mcnemar_counts
 from ..formats import gmtr
 from ..policy.gru_numpy import FactorGRUAgent
 from . import quant, spectral
@@ -131,7 +132,7 @@ def _sweep(model_path, methods, split, n, outdir, seed):
         rows.append({"method": m, "bytes": len(data), "matrix_payload_bytes": mat_bytes,
                      "effective_bpw_matrices": 8 * mat_bytes / nw, "wins": int(succ.sum()), "n": len(sd),
                      "success": float(succ.mean()), "wilson95": wilson(int(succ.sum()), len(sd)),
-                     "paired_vs_source": {"source_only": b, "variant_only": c, "mcnemar_p": mcnemar_exact(b, c)},
+                     "paired_vs_source": {"source_only": b, "variant_only": c, "mcnemar_p": mcnemar_counts(b, c)},
                      "reconstruction": rec, "build_eval_s": round(time.time() - t0, 2), "file": os.path.relpath(path, ROOT)})
         print(f"{m:22s} {len(data):8d} B  bpw={rows[-1]['effective_bpw_matrices']:.3f}  "
               f"success={succ.mean():.3f}  relerr_hh={rec['w_hh']['rel_err']:.3f}", flush=True)

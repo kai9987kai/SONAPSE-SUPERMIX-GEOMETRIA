@@ -6,6 +6,8 @@ Relation to prior work: follows the layer structure of Zhang (arXiv 2512.19428) 
 reproduction Infatoshi/grassmann-flows (src/models/grassmann_v4.py @ 67efbc1, MIT): reduce -> Plücker over
 backward offsets -> L2 normalise -> shared projection -> average over valid offsets -> gate on [h; g] -> blend.
 Differences (all opt-in or documented):
+  * mode="symmetric" is an ABLATION CONTROL: same parameters as "factorised" but the features are
+    (a·u)(b·v) + (b·u)(a·v), i.e. symmetric, so it tests whether antisymmetry itself matters;
   * mode="factorised" replaces the N = r(r-1)/2 coordinates with K learned decomposable read-outs (see exterior.py);
   * adaptive_offsets=True learns a softmax weighting over offsets instead of a plain average;
   * a streaming `step()` API with a ring buffer, for recurrent agents;
@@ -32,7 +34,7 @@ class CausalGrassmannMixer(nn.Module):
         offsets = tuple(int(o) for o in offsets)
         if not offsets or min(offsets) < 1:
             raise ValueError("offsets must be positive integers (strictly causal)")
-        if mode not in ("full", "factorised"):
+        if mode not in ("full", "factorised", "symmetric"):
             raise ValueError(mode)
         self.d_model, self.r, self.offsets, self.mode = d_model, r, offsets, mode
         self.normalise, self.use_gate, self.eps = normalise, gate, eps
@@ -55,8 +57,10 @@ class CausalGrassmannMixer(nn.Module):
     def pair_features(self, z_now, z_past):
         if self.mode == "full":
             f = z_now[..., self.idx_i] * z_past[..., self.idx_j] - z_now[..., self.idx_j] * z_past[..., self.idx_i]
-        else:
+        elif self.mode == "factorised":
             f = (z_now @ self.A.T) * (z_past @ self.B.T) - (z_now @ self.B.T) * (z_past @ self.A.T)
+        else:
+            f = (z_now @ self.A.T) * (z_past @ self.B.T) + (z_now @ self.B.T) * (z_past @ self.A.T)
         if self.normalise:
             n = f.norm(dim=-1, keepdim=True)
             f = torch.where(n < self.eps, torch.zeros_like(f), f / n.clamp_min(self.eps))
