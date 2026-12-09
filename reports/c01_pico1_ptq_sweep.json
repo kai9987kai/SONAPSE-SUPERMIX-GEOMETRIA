@@ -82,7 +82,7 @@
       "energy_retention": 0.9999597231078058
      }
     },
-    "build_eval_s": 0.72,
+    "build_eval_s": 0.73,
     "file": "artifacts/campaign_c/pico1_teacher.int8_row.gmtr"
    },
    {
@@ -116,7 +116,7 @@
       "energy_retention": 1.0
      }
     },
-    "build_eval_s": 0.78,
+    "build_eval_s": 0.79,
     "file": "artifacts/campaign_c/pico1_teacher.int4_row.gmtr"
    },
    {
@@ -150,7 +150,7 @@
       "energy_retention": 0.9060019519970474
      }
     },
-    "build_eval_s": 0.82,
+    "build_eval_s": 0.84,
     "file": "artifacts/campaign_c/pico1_teacher.int3_row.gmtr"
    },
    {
@@ -184,7 +184,7 @@
       "energy_retention": 0.3498613268707179
      }
     },
-    "build_eval_s": 0.77,
+    "build_eval_s": 0.78,
     "file": "artifacts/campaign_c/pico1_teacher.int2_row.gmtr"
    },
    {
@@ -218,7 +218,7 @@
       "energy_retention": 0.8148834802348455
      }
     },
-    "build_eval_s": 0.74,
+    "build_eval_s": 0.78,
     "file": "artifacts/campaign_c/pico1_teacher.ternary_row.gmtr"
    },
    {
@@ -286,7 +286,7 @@
       "energy_retention": 0.30666986769030724
      }
     },
-    "build_eval_s": 0.79,
+    "build_eval_s": 0.8,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_none.gmtr"
    },
    {
@@ -422,7 +422,7 @@
       "energy_retention": 0.3674727666887635
      }
     },
-    "build_eval_s": 0.79,
+    "build_eval_s": 0.83,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_random.gmtr"
    },
    {
@@ -456,7 +456,7 @@
       "energy_retention": 0.4160833744227518
      }
     },
-    "build_eval_s": 0.88,
+    "build_eval_s": 0.92,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_itq.gmtr"
    },
    {
@@ -490,7 +490,7 @@
       "energy_retention": 0.38438198424704384
      }
     },
-    "build_eval_s": 0.81,
+    "build_eval_s": 0.84,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_none.gmtr"
    },
    {
@@ -524,7 +524,7 @@
       "energy_retention": 0.4287612941491393
      }
     },
-    "build_eval_s": 0.81,
+    "build_eval_s": 0.83,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_random.gmtr"
    },
    {
@@ -558,7 +558,7 @@
       "energy_retention": 0.5069824080956542
      }
     },
-    "build_eval_s": 0.91,
+    "build_eval_s": 0.93,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_itq.gmtr"
    },
    {
@@ -626,7 +626,7 @@
       "energy_retention": 0.48155397216314033
      }
     },
-    "build_eval_s": 0.88,
+    "build_eval_s": 0.84,
     "file": "artifacts/campaign_c/pico1_teacher.bf128_random.gmtr"
    },
    {
@@ -660,7 +660,7 @@
       "energy_retention": 0.5934099603258236
      }
     },
-    "build_eval_s": 1.15,
+    "build_eval_s": 1.18,
     "file": "artifacts/campaign_c/pico1_teacher.bf128_itq.gmtr"
    },
    {
@@ -694,7 +694,7 @@
       "energy_retention": 0.354234631950051
      }
     },
-    "build_eval_s": 0.8,
+    "build_eval_s": 0.96,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_itq_ref.gmtr"
    },
    {
@@ -728,7 +728,7 @@
       "energy_retention": 0.4322123646956183
      }
     },
-    "build_eval_s": 0.86,
+    "build_eval_s": 0.91,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_itq_ref.gmtr"
    },
    {
@@ -762,7 +762,7 @@
       "energy_retention": 0.527294884864115
      }
     },
-    "build_eval_s": 1.0,
+    "build_eval_s": 1.09,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_itq_ref.gmtr"
    },
    {
@@ -796,7 +796,7 @@
       "energy_retention": 0.5736128466652777
      }
     },
-    "build_eval_s": 1.17,
+    "build_eval_s": 1.16,
     "file": "artifacts/campaign_c/pico1_teacher.bf32+32_itq_ref.gmtr"
    },
    {
@@ -830,7 +830,7 @@
       "energy_retention": 0.693284772934431
      }
     },
-    "build_eval_s": 1.35,
+    "build_eval_s": 1.43,
     "file": "artifacts/campaign_c/pico1_teacher.bf64+64_itq_ref.gmtr"
    }
   ]
