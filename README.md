@@ -4,7 +4,7 @@
 
 GEOMETRIA is a CPU-first research platform that asks whether geometric computation, biologically inspired regulation, cross-architecture transfer and extreme compression improve the frontier between task performance, bytes, memory and compute. Every one of those is a hypothesis here, not a result.
 
-> **Status: v0.1.0, Milestone 1 (research infrastructure).** Read [docs/STATUS.md](docs/STATUS.md) for what is implemented, tested, evaluated or only planned. Read [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md) and [LIMITATIONS.md](LIMITATIONS.md) before quoting numbers.
+> **Status: v0.2.0, Milestones 1–2.** Read [docs/STATUS.md](docs/STATUS.md) for what is implemented, tested, evaluated or only planned. Read [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md) and [LIMITATIONS.md](LIMITATIONS.md) before quoting numbers.
 
 ## What works today
 
@@ -25,6 +25,7 @@ GEOMETRIA is a CPU-first research platform that asks whether geometric computati
 
 * **Baselines reproduce exactly** in GEOMETRIA's own code path: PICO-1 teacher 166/200 on TEST0, 201/256 on the fresh set, 24/256 at 5% noise and 187/256 with the original ego-consensus gate; the 4,572 B student 92/200, 77/128, 141/256, 35/256 and 121/256.
 * **Post-training binary factorisation of PICO-1 fails.** With no retraining, every binary-factor variant from 0.25 to 0.87 bits/weight scores 0 to 4.7% success (teacher: 83.2%). Joint-ITQ rotation lowers the reconstruction error of `w_hh` at every rank (for example 0.764 to 0.638 at rank 128) but that does not translate into task success. Distilled ASCENT students at 2.5 to 9.8 KB score 65 to 78%. At this scale, training small is far better than compressing big after the fact. Full table: [reports/c01_pico1_ptq_sweep.md](reports/c01_pico1_ptq_sweep.md).
+* **Grassmann read-out does not help a matched GRU policy (5 seeds, pre-registered).** GRU-32 70.1 ± 1.3% vs GRU-26 + factorised Grassmann read-out 69.2 ± 2.3% on 1,024 validation layouts; difference −0.98 pp, 95% CI [−3.85, +1.90]. The symmetric-feature control, the full-Plücker variant and a byte-matched GRU-35 are all within noise. Table: [reports/m2_grassmann_policy.md](reports/m2_grassmann_policy.md).
 * **Operator cost.** At sequence length 256 and width 64 on 4 CPU threads, the Grassmann mixers are slower per forward pass (2.8 to 8.7 ms) than PyTorch's fused causal attention (1.9 ms). See [reports/geometry_bench_seq256_d64.json](reports/geometry_bench_seq256_d64.json). This is one machine and one shape.
 
 ## Quick start
@@ -32,11 +33,12 @@ GEOMETRIA is a CPU-first research platform that asks whether geometric computati
 POSIX:
 ```sh
 python -m pip install -e ".[test]"          # numpy + torch + pytest + hypothesis
-python -m pytest -q                          # 44 tests
+python -m pytest -q                          # 46 tests
 geometria doctor
 geometria baseline reproduce                 # prints ALL HISTORICAL COUNTS REPRODUCED
 geometria geometry check
 python experiments/c01_pico1_ptq_sweep.py    # about 30 s on 4 cores
+python experiments/m2_grassmann_policy.py    # about 15 min on 4 cores (25 training runs)
 ```
 
 PowerShell:
@@ -61,7 +63,9 @@ geometria/geometry/      exterior algebra, causal Grassmann mixer, checks, bench
 geometria/compression/   quantisers, binary factorisation + rotation, spectral metrics, PICO compression sweep
 geometria/formats/       GMTR v1 container
 geometria/baselines/     vendored ASCENT modules (hash-pinned), rollout, Campaign A reproduction
-geometria/policy/        NumPy GRU agent that runs binary factors without dense reconstruction
+geometria/policy/        NumPy GRU agent for binary factors; PyTorch GRU + Grassmann read-out policy
+geometria/training/      BC + DAgger trainer
+geometria/evaluation/    paired statistics
 geometria/evidence/      append-only run records
 geometria/registry/      repository and artifact scanner
 model_registry/          repositories.json (35 repos, pinned commits, hashes), hf_inventory.json

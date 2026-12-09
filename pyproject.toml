@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sonapse-supermix-geometria"
-version = "0.1.0"
+version = "0.2.0"
 description = "GEOMETRIA: geometric, regulated, cross-architecture adaptive intelligence with extreme latent compression (research platform)"
 readme = "README.md"
 license = {text = "MIT"}

@@ -66,11 +66,7 @@
     "paired_vs_source": {
      "source_only": 2,
      "variant_only": 2,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.0
     },
     "reconstruction": {
      "w_ih": {
@@ -82,7 +78,7 @@
       "energy_retention": 0.9999597231078058
      }
     },
-    "build_eval_s": 0.73,
+    "build_eval_s": 0.74,
     "file": "artifacts/campaign_c/pico1_teacher.int8_row.gmtr"
    },
    {
@@ -100,11 +96,7 @@
     "paired_vs_source": {
      "source_only": 1,
      "variant_only": 2,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.0
     },
     "reconstruction": {
      "w_ih": {
@@ -116,7 +108,7 @@
       "energy_retention": 1.0
      }
     },
-    "build_eval_s": 0.79,
+    "build_eval_s": 0.75,
     "file": "artifacts/campaign_c/pico1_teacher.int4_row.gmtr"
    },
    {
@@ -134,11 +126,7 @@
     "paired_vs_source": {
      "source_only": 216,
      "variant_only": 17,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 4.271285213133416e-45
     },
     "reconstruction": {
      "w_ih": {
@@ -150,7 +138,7 @@
       "energy_retention": 0.9060019519970474
      }
     },
-    "build_eval_s": 0.84,
+    "build_eval_s": 0.76,
     "file": "artifacts/campaign_c/pico1_teacher.int3_row.gmtr"
    },
    {
@@ -168,11 +156,7 @@
     "paired_vs_source": {
      "source_only": 413,
      "variant_only": 2,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 2.0403198650006592e-120
     },
     "reconstruction": {
      "w_ih": {
@@ -184,7 +168,7 @@
       "energy_retention": 0.3498613268707179
      }
     },
-    "build_eval_s": 0.78,
+    "build_eval_s": 0.77,
     "file": "artifacts/campaign_c/pico1_teacher.int2_row.gmtr"
    },
    {
@@ -202,11 +186,7 @@
     "paired_vs_source": {
      "source_only": 190,
      "variant_only": 13,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.799407013783374e-41
     },
     "reconstruction": {
      "w_ih": {
@@ -218,7 +198,7 @@
       "energy_retention": 0.8148834802348455
      }
     },
-    "build_eval_s": 0.78,
+    "build_eval_s": 0.8,
     "file": "artifacts/campaign_c/pico1_teacher.ternary_row.gmtr"
    },
    {
@@ -236,11 +216,7 @@
     "paired_vs_source": {
      "source_only": 426,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 1.154122327223217e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -252,7 +228,7 @@
       "energy_retention": 0.614755813527483
      }
     },
-    "build_eval_s": 0.82,
+    "build_eval_s": 0.81,
     "file": "artifacts/campaign_c/pico1_teacher.binary_row.gmtr"
    },
    {
@@ -270,11 +246,7 @@
     "paired_vs_source": {
      "source_only": 425,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 2.308244654446434e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -286,7 +258,7 @@
       "energy_retention": 0.30666986769030724
      }
     },
-    "build_eval_s": 0.8,
+    "build_eval_s": 0.89,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_none.gmtr"
    },
    {
@@ -304,11 +276,7 @@
     "paired_vs_source": {
      "source_only": 426,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 1.154122327223217e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -320,7 +288,7 @@
       "energy_retention": 0.3031738910812153
      }
     },
-    "build_eval_s": 0.79,
+    "build_eval_s": 0.83,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_random.gmtr"
    },
    {
@@ -338,11 +306,7 @@
     "paired_vs_source": {
      "source_only": 420,
      "variant_only": 1,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.5585267906822322e-124
     },
     "reconstruction": {
      "w_ih": {
@@ -354,7 +318,7 @@
       "energy_retention": 0.34134061169333973
      }
     },
-    "build_eval_s": 0.83,
+    "build_eval_s": 0.86,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_itq.gmtr"
    },
    {
@@ -372,11 +336,7 @@
     "paired_vs_source": {
      "source_only": 420,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 7.386382894228589e-127
     },
     "reconstruction": {
      "w_ih": {
@@ -388,7 +348,7 @@
       "energy_retention": 0.34615333617729926
      }
     },
-    "build_eval_s": 0.81,
+    "build_eval_s": 0.83,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_none.gmtr"
    },
    {
@@ -406,11 +366,7 @@
     "paired_vs_source": {
      "source_only": 425,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 2.308244654446434e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -422,7 +378,7 @@
       "energy_retention": 0.3674727666887635
      }
     },
-    "build_eval_s": 0.83,
+    "build_eval_s": 0.97,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_random.gmtr"
    },
    {
@@ -440,11 +396,7 @@
     "paired_vs_source": {
      "source_only": 425,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 2.308244654446434e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -456,7 +408,7 @@
       "energy_retention": 0.4160833744227518
      }
     },
-    "build_eval_s": 0.92,
+    "build_eval_s": 0.91,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_itq.gmtr"
    },
    {
@@ -474,11 +426,7 @@
     "paired_vs_source": {
      "source_only": 422,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 1.8465957235571472e-127
     },
     "reconstruction": {
      "w_ih": {
@@ -490,7 +438,7 @@
       "energy_retention": 0.38438198424704384
      }
     },
-    "build_eval_s": 0.84,
+    "build_eval_s": 0.91,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_none.gmtr"
    },
    {
@@ -508,11 +456,7 @@
     "paired_vs_source": {
      "source_only": 420,
      "variant_only": 1,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.5585267906822322e-124
     },
     "reconstruction": {
      "w_ih": {
@@ -524,7 +468,7 @@
       "energy_retention": 0.4287612941491393
      }
     },
-    "build_eval_s": 0.83,
+    "build_eval_s": 0.91,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_random.gmtr"
    },
    {
@@ -542,11 +486,7 @@
     "paired_vs_source": {
      "source_only": 410,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 7.563656083690075e-124
     },
     "reconstruction": {
      "w_ih": {
@@ -558,7 +498,7 @@
       "energy_retention": 0.5069824080956542
      }
     },
-    "build_eval_s": 0.93,
+    "build_eval_s": 1.04,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_itq.gmtr"
    },
    {
@@ -576,11 +516,7 @@
     "paired_vs_source": {
      "source_only": 423,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 9.232978617785736e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -592,7 +528,7 @@
       "energy_retention": 0.4167066908919901
      }
     },
-    "build_eval_s": 0.83,
+    "build_eval_s": 0.85,
     "file": "artifacts/campaign_c/pico1_teacher.bf128_none.gmtr"
    },
    {
@@ -610,11 +546,7 @@
     "paired_vs_source": {
      "source_only": 414,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 4.727285052306297e-125
     },
     "reconstruction": {
      "w_ih": {
@@ -626,7 +558,7 @@
       "energy_retention": 0.48155397216314033
      }
     },
-    "build_eval_s": 0.84,
+    "build_eval_s": 0.87,
     "file": "artifacts/campaign_c/pico1_teacher.bf128_random.gmtr"
    },
    {
@@ -644,11 +576,7 @@
     "paired_vs_source": {
      "source_only": 413,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 9.454570104612593e-125
     },
     "reconstruction": {
      "w_ih": {
@@ -660,7 +588,7 @@
       "energy_retention": 0.5934099603258236
      }
     },
-    "build_eval_s": 1.18,
+    "build_eval_s": 1.29,
     "file": "artifacts/campaign_c/pico1_teacher.bf128_itq.gmtr"
    },
    {
@@ -678,11 +606,7 @@
     "paired_vs_source": {
      "source_only": 422,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 1.8465957235571472e-127
     },
     "reconstruction": {
      "w_ih": {
@@ -694,7 +618,7 @@
       "energy_retention": 0.354234631950051
      }
     },
-    "build_eval_s": 0.96,
+    "build_eval_s": 0.88,
     "file": "artifacts/campaign_c/pico1_teacher.bf16_itq_ref.gmtr"
    },
    {
@@ -712,11 +636,7 @@
     "paired_vs_source": {
      "source_only": 424,
      "variant_only": 0,
-     "mcnemar_p": [
-      0,
-      1,
-      1.0
-     ]
+     "mcnemar_p": 4.616489308892868e-128
     },
     "reconstruction": {
      "w_ih": {
@@ -728,7 +648,7 @@
       "energy_retention": 0.4322123646956183
      }
     },
-    "build_eval_s": 0.91,
+    "build_eval_s": 1.07,
     "file": "artifacts/campaign_c/pico1_teacher.bf32_itq_ref.gmtr"
    },
    {
@@ -746,11 +666,7 @@
     "paired_vs_source": {
      "source_only": 403,
      "variant_only": 1,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.9604996568924674e-119
     },
     "reconstruction": {
      "w_ih": {
@@ -762,7 +678,7 @@
       "energy_retention": 0.527294884864115
      }
     },
-    "build_eval_s": 1.09,
+    "build_eval_s": 1.05,
     "file": "artifacts/campaign_c/pico1_teacher.bf64_itq_ref.gmtr"
    },
    {
@@ -780,11 +696,7 @@
     "paired_vs_source": {
      "source_only": 389,
      "variant_only": 3,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.9906404301230046e-111
     },
     "reconstruction": {
      "w_ih": {
@@ -796,7 +708,7 @@
       "energy_retention": 0.5736128466652777
      }
     },
-    "build_eval_s": 1.16,
+    "build_eval_s": 1.2,
     "file": "artifacts/campaign_c/pico1_teacher.bf32+32_itq_ref.gmtr"
    },
    {
@@ -814,11 +726,7 @@
     "paired_vs_source": {
      "source_only": 296,
      "variant_only": 8,
-     "mcnemar_p": [
-      0,
-      0,
-      1.0
-     ]
+     "mcnemar_p": 1.0395896414969651e-76
     },
     "reconstruction": {
      "w_ih": {
@@ -830,7 +738,7 @@
       "energy_retention": 0.693284772934431
      }
     },
-    "build_eval_s": 1.43,
+    "build_eval_s": 1.53,
     "file": "artifacts/campaign_c/pico1_teacher.bf64+64_itq_ref.gmtr"
    }
   ]

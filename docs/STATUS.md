@@ -22,11 +22,20 @@ Legend: **tested** = implemented with unit/property tests; **evaluated** = measu
 | 3 | Repository registry: commit, licence line, model-like artifacts with bytes and SHA-256 | implemented (35 repos) |
 | 3 | Hugging Face inventory | listed only; no checkpoint downloaded or inspected |
 
+## Milestone 2: first measurable prototype
+
+| Item | State |
+|---|---|
+| BC + DAgger trainer against the MapperExpert (`geometria/training/dagger.py`) | implemented, used |
+| GeoGRUPolicy: GRU with optional causal Grassmann read-out over hidden-state history, streaming inference | implemented, tested via training/eval |
+| Symmetric-feature ablation mode in the mixer | tested |
+| 5-seed, parameter- and byte-matched comparison | evaluated: **null result** (NEGATIVE_RESULTS.md N3) |
+| Grassmann mixing inside the recurrence (rather than as a read-out), longer offsets, memory-critical task | planned |
+
 ## Not implemented yet (planned, by milestone)
 
 | Milestone | Items |
 |---|---|
-| 2 | GRU policy with optional Grassmann mixing over hidden-state history, trained by BC/DAgger against the MapperExpert; parameter- and byte-matched GRU baseline; 5 seeds |
 | 3 | Quantisation-aware training of binary factors (straight-through estimator), distillation recovery, adaptive per-matrix rank, Pareto planner using task degradation |
 | 4 | GULI adapters (linear, MLP, Procrustes, CCA, contrastive), intermediate-layer injection, binary adapters, leakage controls |
 | 5 | GCRE residual state prediction, mean-shift baselines, regulatory gating; small public perturbation dataset |
