@@ -1,0 +1,5 @@
+# Hash-pinned vendored files must keep their exact bytes on every OS (Windows autocrlf would change their SHA-256).
+geometria/baselines/ascent_vendor/** -text
+runtime_js/*.js -text
+*.gmtr binary
+*.pico binary
