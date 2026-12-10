@@ -37,3 +37,11 @@ def test_live_mode_runs_plain():
     buf = io.StringIO()
     assert live(M3_MODEL, episodes=1, delay=0, plain=True, out=buf) == 0
     assert "episodes collected all resources" in buf.getvalue()
+
+
+@need_model
+def test_gui_command_builds_without_opening_browser(tmp_path):
+    from geometria.cli import main
+    out = tmp_path / "gui.html"
+    assert main(["gui", "--no-browser", "--out", str(out), "--n", "2"]) == 0
+    assert out.exists() and "GMTR" in out.read_text()

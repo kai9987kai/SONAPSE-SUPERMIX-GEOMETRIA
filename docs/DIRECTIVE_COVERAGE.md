@@ -38,11 +38,11 @@ Every numbered section of the GEOMETRIA directive, mapped to what exists in this
 | 28 | Campaigns A–I | A done; B, C, D, E evaluated in part (v0.3); F–I planned | evidence/runs/campaign-*.jsonl |
 | 29 | Twin-Lab distributed jobs | done for M5a (v0.3) | `python -m geometria.twin plan/run/merge`: shard by seed, atomic hash-checked receipts, validated merge (design from SONAPSE-Twin-Lab) |
 | 30 | Repository structure, pyproject, CI, licences | done | missing directories are created when their code exists |
-| 31 | CLI | partial | 12 commands (adds `parity`, `dashboard`, `live`); the rest planned (STATUS.md) |
+| 31 | CLI | partial | 13 commands (adds `parity`, `dashboard`, `gui`, `live`); the rest planned (STATUS.md) |
 | 32 | Dashboard | done (v0.3) | `geometria dashboard` → `dashboard/index.html`: offline, live agent, real-episode replay with parity check, calculators, evidence browser. Plus `geometria live` in the terminal |
 | 33 | Evidence registry | done | append-only JSONL |
 | 34 | Acceptance gates | done for M2, M3, M4, M4-C, M5a, M5a-2, M5b | pre-registered in BENCHMARK_PROTOCOL.md (with disclosures where a smoke run was seen first) |
 | 35 | Required tests | partial | see tests/; graph, plasticity, neurogenesis, disk-backed, distributed tests planned with those features |
 | 36 | Documentation set | partial | README, STATUS, LITERATURE_REVIEW, LICENSING_AUDIT, BENCHMARK_PROTOCOL, MATHEMATICAL_SPECIFICATION, NEGATIVE_RESULTS, LIMITATIONS, CHANGELOG, CITATION, SECURITY, CONTRIBUTING |
-| 37 | GitHub / HF release | on hold | Kai chose to keep the repository local (2026-12-09) |
+| 37 | GitHub / HF release | done (v0.3.0, 2026-12-10) | pushed to github.com/kai9987kai/SONAPSE-SUPERMIX-GEOMETRIA; models on huggingface.co/Kai9987kai/SONAPSE-SUPERMIX-GEOMETRIA (Kai asked for both on 2026-12-10) |
 | 38 | Milestones | M1, M2 done; M3, M4 evaluated; M5 evaluated in part (no regulatory gating, no biology data); M7 runtimes done except WASM; M9 dashboard done; M6, M8 planned | |

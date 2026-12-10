@@ -112,6 +112,22 @@ def cmd_dashboard(a):
     return 0
 
 
+def cmd_gui(a):
+    """Open the GUI: build the offline dashboard if needed, then open it in the default browser."""
+    import os
+    import webbrowser
+    from pathlib import Path
+    from .dashboard.build import DEFAULT_MODEL, ROOT, build
+    out = a.out or os.path.join(ROOT, "dashboard", "index.html")
+    if a.rebuild or a.model or not os.path.exists(out):
+        build(a.model or DEFAULT_MODEL, a.n, out)
+    uri = Path(out).resolve().as_uri()
+    print(f"GUI: {uri}")
+    if not a.no_browser:
+        webbrowser.open(uri)
+    return 0
+
+
 def cmd_live(a):
     from .live import live
     return live(a.model, split=a.split, start=a.seed, episodes=a.episodes, delay=a.delay, plain=a.plain)
@@ -163,6 +179,13 @@ def main(argv=None):
     p.add_argument("--n", type=int, default=24)
     p.add_argument("--out")
     p.set_defaults(f=cmd_dashboard)
+    p = sp.add_parser("gui", help="open the graphical dashboard (builds it first if needed)")
+    p.add_argument("--model", help="GMTR model to embed (default: best M3 model)")
+    p.add_argument("--n", type=int, default=24)
+    p.add_argument("--out")
+    p.add_argument("--rebuild", action="store_true")
+    p.add_argument("--no-browser", action="store_true")
+    p.set_defaults(f=cmd_gui)
     p = sp.add_parser("live", help="watch a GMTR model act in the terminal, step by step, on real split layouts")
     p.add_argument("model")
     p.add_argument("--split", default="dev", choices=["dev", "validation"])

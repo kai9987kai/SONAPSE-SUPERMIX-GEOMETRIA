@@ -36,7 +36,12 @@ GEOMETRIA is a CPU-first research platform that asks whether geometric computati
 * **GCRE-style residual prediction does not beat direct prediction here (−0.4 and −4.6 pp change-F1), but adding a memory context helps (+4.1 pp, exact-frame accuracy 25% → 49%).** N8.
 * **Runtimes agree with the reference.** The C99 and JavaScript runtimes reproduce the Python actions on every closed-loop step tested (max logit difference ~1e-5); a bf32 GRU-256 needs 17.9 KB resident in C.
 
-## Live modes
+## GUI and live modes
+
+**Open the GUI:** run `geometria gui` (or double-click `GEOMETRIA-GUI.cmd` on Windows, `./geometria-gui.sh` elsewhere). It builds the offline dashboard if needed and opens it in your browser.
+
+Released models: https://huggingface.co/Kai9987kai/SONAPSE-SUPERMIX-GEOMETRIA (model card, hashes; every model file is also in `artifacts/` here).
+
 
 * `geometria dashboard` writes `dashboard/index.html`, one offline file: a real exported model playing live in the browser (or you, with the arrow keys), its action probabilities and hidden state, real dev-episode replays with an in-browser parity check, Plücker and binary-factor size calculators, and a browser for every report and negative result. Live layouts are labelled as simulations.
 * `geometria live MODEL.gmtr` animates the agent on real split seeds in the terminal.
@@ -81,7 +86,7 @@ The 4,572 B student is downloaded by SHA-256 from its original publication on fi
 
 ## Commands
 
-`geometria doctor | registry scan | baseline reproduce | geometry check | geometry benchmark | compress | inspect | evidence list | parity | dashboard | live`, plus `python -m geometria.twin plan|run|merge`. Every listed command is implemented. The other commands named in the directive are planned and are not listed as operational.
+`geometria doctor | registry scan | baseline reproduce | geometry check | geometry benchmark | compress | inspect | evidence list | parity | dashboard | gui | live`, plus `python -m geometria.twin plan|run|merge`. Every listed command is implemented. The other commands named in the directive are planned and are not listed as operational.
 
 ## Layout
 

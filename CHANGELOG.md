@@ -9,6 +9,7 @@
 - Offline dashboard (`geometria dashboard`) and terminal live mode (`geometria live`).
 - Twin-Lab-style sharded campaigns (`python -m geometria.twin`).
 - Directive coverage audit (docs/DIRECTIVE_COVERAGE.md).
+- `geometria gui` launcher (+ GEOMETRIA-GUI.cmd / geometria-gui.sh); Hugging Face model card and upload script.
 - Fixes: M5b verdict rule (correction in NEGATIVE_RESULTS.md); M4-C evidence status.
 
 ## 0.2.0 (2026-12-09): Milestone 2, first measurable prototype
