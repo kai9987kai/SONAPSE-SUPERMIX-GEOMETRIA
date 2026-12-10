@@ -1,0 +1,20 @@
+m2gru mapper {'ridge': 0.696, 'procrustes': 0.601, 'cca': 0.696, 'mlp': 0.68, 'binary': 0.677, 'random': 0.583, 'zero': 0.688, 'shuffled': 0.683, 'mismatch_episode': 0.604} {'ridge_minus_wipe_pp': np.float64(4.4921875), 'p_vs_wipe': 0.00465360322076899, 'ridge_minus_mismatch_pp': np.float64(9.1796875), 'p_vs_mismatch': 1.590993072298095e-08, 'transfer_demonstrated': False, 'recovery_fraction': 1.393939393939394}
+m2gru pico1 {'ridge': 0.693, 'procrustes': 0.673, 'cca': 0.694, 'mlp': 0.7, 'binary': 0.693, 'random': 0.633, 'zero': 0.688, 'shuffled': 0.677, 'mismatch_episode': 0.604} {'ridge_minus_wipe_pp': np.float64(4.19921875), 'p_vs_wipe': 0.009471324237214309, 'ridge_minus_mismatch_pp': np.float64(8.88671875), 'p_vs_mismatch': 7.636745347567774e-08, 'transfer_demonstrated': False, 'recovery_fraction': 1.303030303030303}
+m2gru pico1+mapper {'ridge': 0.704, 'procrustes': 0.666, 'cca': 0.704, 'mlp': 0.683, 'binary': 0.688, 'random': 0.611, 'zero': 0.688, 'shuffled': 0.678, 'mismatch_episode': 0.608} {'ridge_minus_wipe_pp': np.float64(5.2734375), 'p_vs_wipe': 0.001021176224382051, 'ridge_minus_mismatch_pp': np.float64(9.5703125), 'p_vs_mismatch': 3.175135183226475e-09, 'transfer_demonstrated': True, 'recovery_fraction': 1.6363636363636365}
+core28 pico1 {'ridge': 0.657, 'procrustes': 0.663, 'cca': 0.657, 'mlp': 0.668, 'binary': 0.65, 'random': 0.618, 'zero': 0.629, 'shuffled': 0.632, 'mismatch_episode': 0.643} {'ridge_minus_wipe_pp': np.float64(3.3203125), 'p_vs_wipe': 0.016435856993481657, 'ridge_minus_mismatch_pp': np.float64(1.46484375), 'p_vs_mismatch': 0.32099040312889326, 'transfer_demonstrated': False, 'recovery_fraction': 0.8717948717948718}
+core28 mapper {'ridge': 0.652, 'procrustes': 0.641, 'cca': 0.652, 'mlp': 0.668, 'binary': 0.631, 'random': 0.618, 'zero': 0.629, 'shuffled': 0.624, 'mismatch_episode': 0.619} {'ridge_minus_wipe_pp': np.float64(2.83203125), 'p_vs_wipe': 0.0468864676321715, 'ridge_minus_mismatch_pp': np.float64(3.3203125), 'p_vs_mismatch': 0.022546716849381133, 'transfer_demonstrated': False, 'recovery_fraction': 0.7435897435897436}
+Traceback (most recent call last):
+  File "/home/user/SONAPSE-SUPERMIX-GEOMETRIA/experiments/m4_latent_transfer.py", line 103, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/SONAPSE-SUPERMIX-GEOMETRIA/experiments/m4_latent_transfer.py", line 44, in main
+    with Run("campaign-d", "m4-state-grafting" + sfx.replace("_", "-"), config=cfg, split=a.split, status="screening" if a.split == "dev" else "confirmatory",
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             limitations=["one receiver checkpoint per architecture", "one adapter fitting seed", "single task"]) as ev:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SONAPSE-SUPERMIX-GEOMETRIA/geometria/evidence/records.py", line 134, in __exit__
+    append(r, self.campaign, self.runs_dir)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SONAPSE-SUPERMIX-GEOMETRIA/geometria/evidence/records.py", line 89, in append
+    raise ValueError(f"status must be one of {STATUSES}")
+ValueError: status must be one of {'inconclusive', 'failed', 'completed', 'screening'}

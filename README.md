@@ -4,7 +4,7 @@
 
 GEOMETRIA is a CPU-first research platform that asks whether geometric computation, biologically inspired regulation, cross-architecture transfer and extreme compression improve the frontier between task performance, bytes, memory and compute. Every one of those is a hypothesis here, not a result.
 
-> **Status: v0.2.0, Milestones 1–2.** Read [docs/STATUS.md](docs/STATUS.md) for what is implemented, tested, evaluated or only planned. Read [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md) and [LIMITATIONS.md](LIMITATIONS.md) before quoting numbers.
+> **Status: v0.3.0, Milestones 1–4 evaluated, 5 in part, runtimes and live modes.** Read [docs/STATUS.md](docs/STATUS.md) for what is implemented, tested, evaluated or only planned. Read [NEGATIVE_RESULTS.md](NEGATIVE_RESULTS.md) and [LIMITATIONS.md](LIMITATIONS.md) before quoting numbers.
 
 ## What works today
 
@@ -20,8 +20,28 @@ GEOMETRIA is a CPU-first research platform that asks whether geometric computati
 | PICO baseline import (vendored, hash-pinned ASCENT env/runtime) | all 9 historical counts reproduced |
 | Append-only evidence registry (JSONL) | implemented and tested |
 | Source/model registry (35 repositories, 695 model-like files hashed; HF inventory listed) | implemented |
+| QAT of binary factors (STE) with teacher distillation; GMTR export | implemented, evaluated (M3) |
+| GULI adapters (ridge, Procrustes, CCA, MLP, binary) and hidden-state grafting with controls | implemented, evaluated (M4, M4-C) |
+| Wedge features inside a GRU recurrence; temporal-order memory task | implemented, evaluated (M5a, M5a-2) |
+| GCRE-style residual / two-stage next-observation prediction, memory-context variants | implemented, evaluated (M5b) |
+| C99 and JavaScript GMTR runtimes, parity-tested against Python | implemented and tested (0 action mismatches) |
+| Offline dashboard and terminal live mode | implemented and tested |
+| Twin-Lab-style sharded campaigns with hash-checked receipts | implemented and tested |
 
-## First measured results (screening, dev split, n = 512)
+## v0.3 results (each pre-registered in docs/BENCHMARK_PROTOCOL.md)
+
+* **QAT rescues binary factors.** A GRU-256 with 1-bit factors initialised from PICO-1 goes from 0.2–9% (post-training) to 71.8 ± 2.0% at 16,458 B, and 77.0 ± 2.3% at 23,032 B (bf64), on 1,024 validation layouts. Against INT4 GRUs of equal bytes (70.0% / 71.5%) the gain is +1.8 / +5.5 pp but the 3-seed CIs include 0: **inconclusive**. Initialising from the teacher beats random init by +8.7 pp (CI excludes 0). [reports/m3_qat_binary.md](reports/m3_qat_binary.md)
+* **Cross-architecture state grafting: screening passed, confirmation failed.** On dev, ridge-mapped states from another network (or from the algorithmic MapperExpert's map) restored a wiped GRU memory in 7 of 8 pairs. On the held-out validation split only 1 of 5 pairs met the criterion and none beat a mean-state graft by the pre-registered 3 pp. NEGATIVE_RESULTS N7.
+* **Antisymmetric wedge features inside the recurrence: null.** At full budget every arm saturates (null). At a 300-step budget the bilinear arms average +17–20 pp over a plain GRU, but with a CI that includes 0, and the symmetric control does as well as the antisymmetric one. N5, N6.
+* **GCRE-style residual prediction does not beat direct prediction here (−0.4 and −4.6 pp change-F1), but adding a memory context helps (+4.1 pp, exact-frame accuracy 25% → 49%).** N8.
+* **Runtimes agree with the reference.** The C99 and JavaScript runtimes reproduce the Python actions on every closed-loop step tested (max logit difference ~1e-5); a bf32 GRU-256 needs 17.9 KB resident in C.
+
+## Live modes
+
+* `geometria dashboard` writes `dashboard/index.html`, one offline file: a real exported model playing live in the browser (or you, with the arrow keys), its action probabilities and hidden state, real dev-episode replays with an in-browser parity check, Plücker and binary-factor size calculators, and a browser for every report and negative result. Live layouts are labelled as simulations.
+* `geometria live MODEL.gmtr` animates the agent on real split seeds in the terminal.
+
+## First measured results (v0.1–0.2, screening, dev split, n = 512)
 
 * **Baselines reproduce exactly** in GEOMETRIA's own code path: PICO-1 teacher 166/200 on TEST0, 201/256 on the fresh set, 24/256 at 5% noise and 187/256 with the original ego-consensus gate; the 4,572 B student 92/200, 77/128, 141/256, 35/256 and 121/256.
 * **Post-training binary factorisation of PICO-1 fails.** With no retraining, every binary-factor variant from 0.25 to 0.87 bits/weight scores 0 to 4.7% success (teacher: 83.2%). Joint-ITQ rotation lowers the reconstruction error of `w_hh` at every rank (for example 0.764 to 0.638 at rank 128) but that does not translate into task success. Distilled ASCENT students at 2.5 to 9.8 KB score 65 to 78%. At this scale, training small is far better than compressing big after the fact. Full table: [reports/c01_pico1_ptq_sweep.md](reports/c01_pico1_ptq_sweep.md).
@@ -33,12 +53,19 @@ GEOMETRIA is a CPU-first research platform that asks whether geometric computati
 POSIX:
 ```sh
 python -m pip install -e ".[test]"          # numpy + torch + pytest + hypothesis
-python -m pytest -q                          # 46 tests
+python -m pytest -q                          # full suite (C / browser tests skip without gcc / node / Chrome)
 geometria doctor
 geometria baseline reproduce                 # prints ALL HISTORICAL COUNTS REPRODUCED
 geometria geometry check
 python experiments/c01_pico1_ptq_sweep.py    # about 30 s on 4 cores
 python experiments/m2_grassmann_policy.py    # about 15 min on 4 cores (25 training runs)
+python experiments/m3_qat_binary.py          # about 45 min on 4 cores
+python experiments/m4_latent_transfer.py     # about 30 min (add --split validation --n-dev 1024 for M4-C)
+python experiments/m5_order_recurrence.py    # about 6 min (add --steps 300 for M5a-2)
+python experiments/m5b_gcre_world_model.py   # about 25 min
+geometria dashboard && open dashboard/index.html
+geometria live artifacts/m3/Q2_bf64_teacherinit_s0.gmtr
+geometria parity artifacts/m3/*.gmtr         # C99 + JS vs Python
 ```
 
 PowerShell:
@@ -54,7 +81,7 @@ The 4,572 B student is downloaded by SHA-256 from its original publication on fi
 
 ## Commands
 
-`geometria doctor | registry scan | baseline reproduce | geometry check | geometry benchmark | compress | inspect | evidence list`. Every listed command is implemented. The other commands named in the directive are planned and are not listed as operational.
+`geometria doctor | registry scan | baseline reproduce | geometry check | geometry benchmark | compress | inspect | evidence list | parity | dashboard | live`, plus `python -m geometria.twin plan|run|merge`. Every listed command is implemented. The other commands named in the directive are planned and are not listed as operational.
 
 ## Layout
 
@@ -64,7 +91,15 @@ geometria/compression/   quantisers, binary factorisation + rotation, spectral m
 geometria/formats/       GMTR v1 container
 geometria/baselines/     vendored ASCENT modules (hash-pinned), rollout, Campaign A reproduction
 geometria/policy/        NumPy GRU agent for binary factors; PyTorch GRU + Grassmann read-out policy
-geometria/training/      BC + DAgger trainer
+geometria/training/      BC + DAgger trainer (with KD), QAT layers and FactorGRU
+geometria/transfer/      GULI adapters and hidden-state grafting
+geometria/world_models/  temporal-order memory task, wedge-in-recurrence cells
+geometria/regulation/    GCRE-style residual next-observation prediction
+geometria/runtime/       C99 / JS runtime build and parity harness
+geometria/dashboard/     offline dashboard builder and template
+geometria/twin/          sharded campaigns with receipts
+runtime_c99/             portable C99 GMTR runtime + CLI
+runtime_js/              JavaScript GMTR runtime (browser, Node) + CLI
 geometria/evaluation/    paired statistics
 geometria/evidence/      append-only run records
 geometria/registry/      repository and artifact scanner

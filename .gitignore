@@ -8,3 +8,4 @@ dist/
 .venv/
 # not redistributed: fetched by SHA-256 on first use
 artifacts/baselines/pico_student_sub5kb.pico
+build/

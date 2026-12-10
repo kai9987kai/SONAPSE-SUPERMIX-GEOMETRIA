@@ -91,6 +91,32 @@ def cmd_evidence(a):
     return 0
 
 
+def cmd_parity(a):
+    from .baselines import rollout
+    from .runtime import c99, js
+    seeds = rollout.seeds(a.split, a.n)
+    res = []
+    for m in a.models:
+        if a.runtime in ("c99", "all"):
+            res.append(dict(c99.parity(m, seeds), runtime="c99"))
+        if a.runtime in ("js", "all"):
+            res.append(js.parity(m, seeds))
+    print(json.dumps(res, indent=1))
+    return 0 if all(r["action_mismatches"] == 0 for r in res) else 1
+
+
+def cmd_dashboard(a):
+    from .dashboard.build import DEFAULT_MODEL, build
+    path, size = build(a.model or DEFAULT_MODEL, a.n, a.out)
+    print(f"wrote {path} ({size:,} bytes); open it in a browser, no server needed")
+    return 0
+
+
+def cmd_live(a):
+    from .live import live
+    return live(a.model, split=a.split, start=a.seed, episodes=a.episodes, delay=a.delay, plain=a.plain)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="geometria")
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -126,6 +152,25 @@ def main(argv=None):
     p.add_argument("action", choices=["list"])
     p.add_argument("campaign")
     p.set_defaults(f=cmd_evidence)
+    p = sp.add_parser("parity", help="check C99 / JS runtimes against the Python reference on closed-loop traces")
+    p.add_argument("models", nargs="+")
+    p.add_argument("--runtime", choices=["c99", "js", "all"], default="all")
+    p.add_argument("--split", default="dev", choices=["dev", "validation"])
+    p.add_argument("--n", type=int, default=32)
+    p.set_defaults(f=cmd_parity)
+    p = sp.add_parser("dashboard", help="build the self-contained offline HTML dashboard")
+    p.add_argument("--model")
+    p.add_argument("--n", type=int, default=24)
+    p.add_argument("--out")
+    p.set_defaults(f=cmd_dashboard)
+    p = sp.add_parser("live", help="watch a GMTR model act in the terminal, step by step, on real split layouts")
+    p.add_argument("model")
+    p.add_argument("--split", default="dev", choices=["dev", "validation"])
+    p.add_argument("--seed", type=int, default=0, help="index into the split")
+    p.add_argument("--episodes", type=int, default=3)
+    p.add_argument("--delay", type=float, default=0.08)
+    p.add_argument("--plain", action="store_true", help="no screen clearing (logs / CI)")
+    p.set_defaults(f=cmd_live)
     a = ap.parse_args(argv)
     return a.f(a)
 

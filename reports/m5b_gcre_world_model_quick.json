@@ -1,0 +1,136 @@
+{
+ "config": {
+  "train_episodes": 150,
+  "dev_episodes": 60,
+  "epochs": 5,
+  "eps": 0.3,
+  "arms": [
+   "persistence",
+   "mean_shift",
+   "direct",
+   "residual",
+   "gcre",
+   "gcre_thr",
+   "direct_mem",
+   "residual_mem",
+   "gcre_mem"
+  ],
+  "seeds": 1,
+  "hidden": 128
+ },
+ "results": {
+  "persistence": [
+   {
+    "bit_acc": 0.8559171450582768,
+    "frame_exact": 0.059569074778200254,
+    "change_precision": 0.0,
+    "change_recall": 0.0,
+    "change_f1": 0.0,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "mean_shift": [
+   {
+    "bit_acc": 0.8559171450582768,
+    "frame_exact": 0.059569074778200254,
+    "change_precision": 0.0,
+    "change_recall": 0.0,
+    "change_f1": 0.0,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "direct": [
+   {
+    "bit_acc": 0.9018241009965456,
+    "frame_exact": 0.007921419518377694,
+    "change_precision": 0.761817022181277,
+    "change_recall": 0.4635418912509163,
+    "change_f1": 0.5763766017907886,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "residual": [
+   {
+    "bit_acc": 0.8859253460573076,
+    "frame_exact": 0.004752851711026616,
+    "change_precision": 0.6517722473604827,
+    "change_recall": 0.4471993445733259,
+    "change_f1": 0.5304452343809938,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "gcre": [
+   {
+    "bit_acc": 0.8421866845597554,
+    "frame_exact": 0.0,
+    "change_precision": 0.4502923976608187,
+    "change_recall": 0.4316329610624811,
+    "change_f1": 0.44076528478016774,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "gcre_thr": [
+   {
+    "bit_acc": 0.8551653868137876,
+    "frame_exact": 0.029467680608365018,
+    "change_precision": 0.4671730873575692,
+    "change_recall": 0.03712647147600362,
+    "change_f1": 0.06878645042741871,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "direct_mem": [
+   {
+    "bit_acc": 0.9016936305574195,
+    "frame_exact": 0.008238276299112801,
+    "change_precision": 0.7645791439241597,
+    "change_recall": 0.45905739295416326,
+    "change_f1": 0.5736764111545196,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "residual_mem": [
+   {
+    "bit_acc": 0.8877643579611819,
+    "frame_exact": 0.005069708491761723,
+    "change_precision": 0.6530514749790994,
+    "change_recall": 0.4715622439739554,
+    "change_f1": 0.547662568545459,
+    "mean_true_changes": 7.348225602027884
+   }
+  ],
+  "gcre_mem": [
+   {
+    "bit_acc": 0.8481821118815079,
+    "frame_exact": 0.0,
+    "change_precision": 0.47204634244914456,
+    "change_recall": 0.4532792893795007,
+    "change_f1": 0.46247250329960404,
+    "mean_true_changes": 7.348225602027884
+   }
+  ]
+ },
+ "diffs_pp": {
+  "residual - direct": [
+   -4.593136740979489
+  ],
+  "gcre - direct": [
+   -13.561131701062088
+  ],
+  "direct_mem - direct": [
+   -0.2700190636269042
+  ],
+  "residual_mem - residual": [
+   1.7217334164465257
+  ],
+  "gcre_mem - gcre": [
+   2.1707218519436253
+  ]
+ },
+ "verdict": [
+  "GCRE framing hurts",
+  "memory: no pre-registered effect"
+ ],
+ "n_train_transitions": 7721,
+ "n_dev_transitions": 3156
+}

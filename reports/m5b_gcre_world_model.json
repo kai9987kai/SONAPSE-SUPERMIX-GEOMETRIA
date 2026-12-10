@@ -1,0 +1,259 @@
+{
+ "config": {
+  "train_episodes": 600,
+  "dev_episodes": 256,
+  "epochs": 30,
+  "eps": 0.3,
+  "arms": [
+   "persistence",
+   "mean_shift",
+   "direct",
+   "residual",
+   "gcre",
+   "gcre_thr",
+   "direct_mem",
+   "residual_mem",
+   "gcre_mem"
+  ],
+  "seeds": 3,
+  "hidden": 128
+ },
+ "results": {
+  "persistence": [
+   {
+    "bit_acc": 0.8536075517418543,
+    "frame_exact": 0.06523269456394212,
+    "change_precision": 0.0,
+    "change_recall": 0.0,
+    "change_f1": 0.0,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "mean_shift": [
+   {
+    "bit_acc": 0.8536075517418543,
+    "frame_exact": 0.06523269456394212,
+    "change_precision": 0.0,
+    "change_recall": 0.0,
+    "change_f1": 0.0,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "direct": [
+   {
+    "bit_acc": 0.9667778570168779,
+    "frame_exact": 0.23300743058271411,
+    "change_precision": 0.9125675116572923,
+    "change_recall": 0.8549757472263837,
+    "change_f1": 0.8828333748012246,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9676075670784544,
+    "frame_exact": 0.24466171294485725,
+    "change_precision": 0.9177550974529596,
+    "change_recall": 0.8553843252700282,
+    "change_f1": 0.8854727549764395,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9688636346208409,
+    "frame_exact": 0.27094251075479076,
+    "change_precision": 0.9257991773091436,
+    "change_recall": 0.8559081432747007,
+    "change_f1": 0.8894828524768645,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "residual": [
+   {
+    "bit_acc": 0.96556319829457,
+    "frame_exact": 0.2140789988267501,
+    "change_precision": 0.9132876634773255,
+    "change_recall": 0.8449917760573267,
+    "change_f1": 0.8778133298506814,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9667609867568459,
+    "frame_exact": 0.22925303089558074,
+    "change_precision": 0.9198534098151689,
+    "change_recall": 0.8467203754727457,
+    "change_f1": 0.8817731034219412,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9676965193586234,
+    "frame_exact": 0.24176769651935862,
+    "change_precision": 0.9252315079455813,
+    "change_recall": 0.8478518223628383,
+    "change_f1": 0.8848531895934356,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "gcre": [
+   {
+    "bit_acc": 0.9539211852124503,
+    "frame_exact": 0.11857645678529527,
+    "change_precision": 0.8579606400910663,
+    "change_recall": 0.8211894859250102,
+    "change_f1": 0.8391724433262854,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9552416664749591,
+    "frame_exact": 0.12506843957763003,
+    "change_precision": 0.8738983739378688,
+    "change_recall": 0.8113312310770746,
+    "change_f1": 0.8414533443435177,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.953283182651238,
+    "frame_exact": 0.10997262416894799,
+    "change_precision": 0.8469052245019962,
+    "change_recall": 0.8311210752936,
+    "change_f1": 0.8389389140630369,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "gcre_thr": [
+   {
+    "bit_acc": 0.9639881294715774,
+    "frame_exact": 0.23527571372702386,
+    "change_precision": 0.915485152172909,
+    "change_recall": 0.8306915445297686,
+    "change_f1": 0.8710295773487492,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9641875052719563,
+    "frame_exact": 0.2361360969886586,
+    "change_precision": 0.9096052900674892,
+    "change_recall": 0.8387164363613506,
+    "change_f1": 0.8727237050804777,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.964175235991933,
+    "frame_exact": 0.24278451310129057,
+    "change_precision": 0.9208639813193228,
+    "change_recall": 0.82629147329052,
+    "change_f1": 0.8710181498926025,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "direct_mem": [
+   {
+    "bit_acc": 0.9792097050004984,
+    "frame_exact": 0.49049667579194367,
+    "change_precision": 0.939526646272742,
+    "change_recall": 0.917006275339696,
+    "change_f1": 0.9281298709561123,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9789811896600643,
+    "frame_exact": 0.4939382088384826,
+    "change_precision": 0.9367533605453807,
+    "change_recall": 0.9184310603124051,
+    "change_f1": 0.9275017324467437,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9783293841588259,
+    "frame_exact": 0.47626124364489636,
+    "change_precision": 0.9357445212452447,
+    "change_recall": 0.9147852869998847,
+    "change_f1": 0.925146211222241,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "residual_mem": [
+   {
+    "bit_acc": 0.9782419655386597,
+    "frame_exact": 0.460617911615174,
+    "change_precision": 0.9396083522665801,
+    "change_recall": 0.9098509213958702,
+    "change_f1": 0.9244902412671715,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9773309714969288,
+    "frame_exact": 0.4515447790379351,
+    "change_precision": 0.9320572420146104,
+    "change_recall": 0.9116004735314762,
+    "change_f1": 0.9217153661598104,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9778708198179545,
+    "frame_exact": 0.463433711380524,
+    "change_precision": 0.9382233952794063,
+    "change_recall": 0.9086670927053104,
+    "change_f1": 0.9232087451237101,
+    "mean_true_changes": 7.466014861165428
+   }
+  ],
+  "gcre_mem": [
+   {
+    "bit_acc": 0.9578718933799566,
+    "frame_exact": 0.13813062182244817,
+    "change_precision": 0.8545560747663551,
+    "change_recall": 0.8583072297361005,
+    "change_f1": 0.8564275447536913,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.9563014255369727,
+    "frame_exact": 0.13570590535784122,
+    "change_precision": 0.8699611032531824,
+    "change_recall": 0.8247828774370632,
+    "change_f1": 0.8467698132283582,
+    "mean_true_changes": 7.466014861165428
+   },
+   {
+    "bit_acc": 0.954175772772934,
+    "frame_exact": 0.12835353930387172,
+    "change_precision": 0.8500117428528727,
+    "change_recall": 0.8341696960807937,
+    "change_f1": 0.8420162113288954,
+    "mean_true_changes": 7.466014861165428
+   }
+  ]
+ },
+ "diffs_pp": {
+  "residual - direct": [
+   -0.5020044950543223,
+   -0.3699651554498331,
+   -0.46296628834289777
+  ],
+  "gcre - direct": [
+   -4.366093147493913,
+   -4.401941063292185,
+   -5.054393841382762
+  ],
+  "direct_mem - direct": [
+   4.529649615488779,
+   4.20289774703042,
+   3.566335874537643
+  ],
+  "residual_mem - residual": [
+   4.667691141649016,
+   3.9942262737869214,
+   3.835555553027447
+  ],
+  "gcre_mem - gcre": [
+   1.725510142740589,
+   0.5316468884840475,
+   0.30772972658584763
+  ]
+ },
+ "verdict": [
+  "GCRE framing hurts",
+  "memory helps"
+ ],
+ "n_train_transitions": 30067,
+ "n_dev_transitions": 12785,
+ "verdict_note": "verdict[0] recomputed 2026-12-10: the first scoring wrongly counted 'direct_mem - direct' as a GCRE comparison; the evidence record in campaign-e.jsonl carries the wrong label"
+}

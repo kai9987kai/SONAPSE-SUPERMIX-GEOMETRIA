@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "SONAPSE-SUPERMIX-GEOMETRIA"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-09
 authors:
   - family-names: Piper

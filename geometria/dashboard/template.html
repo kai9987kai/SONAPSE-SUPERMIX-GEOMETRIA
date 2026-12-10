@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOMETRIA dashboard</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--fg:#e6e8ee;--mute:#9aa3b2;--acc:#7cc4ff;--ok:#6fd49b;--bad:#ff8a7a;--warn:#f2c46d;--wall:#3a4150;--res:#f2c46d;--agent:#7cc4ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#dde1e8;--fg:#1b1f27;--mute:#5c6575;--acc:#1f6fd1;--ok:#1d8a4f;--bad:#c0392b;--warn:#a86b00;--wall:#5b6475;--res:#d29b16;--agent:#1f6fd1}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;letter-spacing:.04em}header .sub{color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;padding:8px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--mute);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{color:var(--fg);border-color:var(--line);background:var(--panel)}
+main{padding:20px 24px;max-width:1200px}section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.sim{color:var(--warn);border-color:var(--warn)}.tag.real{color:var(--ok);border-color:var(--ok)}
+canvas{background:var(--bg);border:1px solid var(--line);border-radius:8px;image-rendering:pixelated}
+button.b,select,input[type=number]{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+button.b{cursor:pointer}button.b:hover{border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-variant-numeric:tabular-nums}.kv span:nth-child(odd){color:var(--mute)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.doc table{border-collapse:collapse;margin:8px 0;font-size:13px;font-variant-numeric:tabular-nums}.doc th,.doc td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.doc h1,.doc h2,.doc h3{margin:18px 0 6px}.doc code{background:var(--bg);padding:1px 4px;border-radius:4px}
+.doclist button{display:block;width:100%;text-align:left;margin-bottom:4px}
+.logit{display:flex;align-items:center;gap:8px;font-size:12px}.logit .bar{height:10px;background:var(--acc);border-radius:3px}
+.note{color:var(--mute);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+label{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>SONAPSE-SUPERMIX-GEOMETRIA</h1><span class="sub">Offline dashboard. Every number here comes from a committed report or is computed live in this page; simulations are labelled.</span></header>
+<nav id="nav"></nav>
+<main>
+<section id="live">
+  <div class="card"><div class="row" style="justify-content:space-between">
+    <div><b>Live agent</b> <span class="tag sim">live simulation</span>
+      <div class="note">A real exported GMTR model runs in your browser (JS runtime, parity-tested against Python). Layouts here come from a JavaScript generator with the same rules as the PICO GridWorld but a different random stream, so they are <i>not</i> evaluation seeds and success rates here are not evidence.</div></div>
+  </div></div>
+  <div class="row">
+    <div class="card"><canvas id="cv" width="390" height="390"></canvas>
+      <div class="row" style="margin-top:10px;align-items:center">
+        <button class="b" id="bNew">New layout</button><button class="b" id="bRun">Run</button><button class="b" id="bStep">Step</button>
+        <label>Driver <select id="driver"><option value="model">GMTR model</option><option value="human">You (arrow keys / WASD)</option><option value="random">Random</option></select></label>
+        <label>Speed <input type="range" id="speed" min="20" max="600" value="160"></label>
+      </div>
+      <div class="row" style="margin-top:10px;align-items:center"><label>Load another .gmtr <input type="file" id="file" accept=".gmtr"></label></div>
+    </div>
+    <div class="card" style="min-width:280px;flex:1">
+      <div class="kv" id="mstats"></div>
+      <h4 style="margin:14px 0 6px">Action logits</h4><div id="logits"></div>
+      <h4 style="margin:14px 0 6px">Hidden state h<sub>t</sub></h4><canvas id="hcv" width="320" height="64"></canvas>
+      <h4 style="margin:14px 0 6px">Live tally (this page only)</h4><div class="kv" id="tally"></div>
+    </div>
+  </div>
+</section>
+
+<section id="replay">
+  <div class="card"><b>Real evaluation episodes</b> <span class="tag real">recorded by the Python reference</span>
+    <div class="note">Dev-split layouts and the actions the Python NumPy runtime chose. The page re-simulates each episode with the JS environment and re-runs the JS model on the resulting observations; any action that differs from the recorded one is counted below. This checks the JS environment port and the JS runtime together.</div>
+    <div class="row" style="margin-top:10px;align-items:center"><select id="epSel"></select><button class="b" id="bPlay">Play</button><button class="b" id="bCheck">Check all episodes</button><span id="checkOut" class="mono"></span></div></div>
+  <div class="row"><div class="card"><canvas id="cv2" width="390" height="390"></canvas></div><div class="card" style="flex:1;min-width:260px"><div class="kv" id="epInfo"></div></div></div>
+</section>
+
+<section id="calc">
+  <div class="row">
+  <div class="card" style="flex:1;min-width:300px"><b>Plücker / exterior-product size</b>
+    <div class="note">For a projection rank r the bivector a∧b has N = r(r−1)/2 coordinates; the factorised form needs only 2r projections.</div>
+    <p><label>r <input type="number" id="pr" value="8" min="2" max="512"></label></p><div class="kv mono" id="pout"></div></div>
+  <div class="card" style="flex:1;min-width:300px"><b>Binary-factor (LittleBit-style) storage</b>
+    <div class="note">W ≈ diag(h)·U<sub>±1</sub>·diag(l)·V<sub>±1</sub><sup>T</sup>·diag(g); signs at 1 bit, scales at FP16. Matches the GMTR <code>binfactor</code> section sizes.</div>
+    <p><label>d<sub>out</sub> <input type="number" id="bo" value="768"></label> <label>d<sub>in</sub> <input type="number" id="bi" value="256"></label> <label>rank <input type="number" id="br" value="32"></label> <label>residual rank <input type="number" id="br2" value="0"></label></p>
+    <div class="kv mono" id="bout"></div></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="row"><div class="card doclist" style="width:290px" id="doclist"></div><div class="card doc" style="flex:1;min-width:320px" id="docview"></div></div>
+</section>
+</main>
+
+<script>/*__GMTR_JS__*/</script>
+<script>
+"use strict";
+const DATA = "__DATA__";
+const $ = (id) => document.getElementById(id);
+const ACT = [[-1, 0], [1, 0], [0, -1], [0, 1]], ACT_NAME = ["up", "down", "left", "right"];
+
+// ------------------------------------------------------------------ tabs
+const TABS = [["live", "Live agent"], ["replay", "Real episodes"], ["calc", "Calculators"], ["evidence", "Evidence & negative results"]];
+TABS.forEach(([id, label], i) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => show(id); b.id = "t_" + id; $("nav").appendChild(b); });
+function show(id) { TABS.forEach(([t]) => { $(t).classList.toggle("on", t === id); $("t_" + t).classList.toggle("on", t === id); }); }
+show("live");
+
+// ------------------------------------------------------------------ GridWorld (same rules as the vendored PICO env)
+class World {
+  constructor(walls, start, res, maxSteps = 60) {
+    this.walls = walls; this.size = walls.length; this.pos = start.slice(); this.res = new Set(res.map((r) => r[0] + "," + r[1]));
+    this.n0 = this.res.size; this.t = 0; this.lastA = -1; this.got = 0; this.maxSteps = maxSteps; this.trail = [start.slice()];
+  }
+  obs() {
+    const v = 2, W = 5, o = new Float64Array(55), y0 = this.pos[0] - v, x0 = this.pos[1] - v;
+    for (let i = 0; i < W; i++) for (let j = 0; j < W; j++) {
+      const y = y0 + i, x = x0 + j, inb = y >= 0 && x >= 0 && y < this.size && x < this.size;
+      o[i * W + j] = inb ? this.walls[y][x] : 1;
+      o[25 + i * W + j] = inb && this.res.has(y + "," + x) ? 1 : 0;
+    }
+    if (this.lastA >= 0) o[50 + this.lastA] = 1;
+    o[54] = this.got; return o;
+  }
+  step(a) {
+    const ny = this.pos[0] + ACT[a][0], nx = this.pos[1] + ACT[a][1];
+    if (!this.walls[ny][nx]) this.pos = [ny, nx];
+    this.got = 0; const k = this.pos[0] + "," + this.pos[1];
+    if (this.res.has(k)) { this.res.delete(k); this.got = 1; }
+    this.t++; this.lastA = a; this.trail.push(this.pos.slice());
+  }
+  get success() { return this.res.size === 0; }
+  get done() { return this.success || this.t >= this.maxSteps; }
+}
+function mulberry(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function genLayout(seed, size = 13, nRes = 5, wallP = 0.18) {
+  const rnd = mulberry(seed);
+  for (;;) {
+    const w = Array.from({ length: size }, (_, y) => Array.from({ length: size }, (_, x) => (y === 0 || x === 0 || y === size - 1 || x === size - 1 || rnd() < wallP) ? 1 : 0));
+    const free = []; w.forEach((r, y) => r.forEach((c, x) => { if (!c) free.push([y, x]); }));
+    if (free.length < nRes + 5) continue;
+    for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
+    const start = free[0], res = free.slice(1, nRes + 1);
+    const seen = new Set([start + ""]), q = [start];
+    while (q.length) { const [y, x] = q.shift(); for (const [dy, dx] of ACT) { const n = [y + dy, x + dx]; if (!w[n[0]][n[1]] && !seen.has(n + "")) { seen.add(n + ""); q.push(n); } } }
+    if (res.every((r) => seen.has(r + ""))) return { walls: w, start, res };
+  }
+}
+
+// ------------------------------------------------------------------ drawing
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function draw(cv, world) {
+  const g = cv.getContext("2d"), s = world.size, c = cv.width / s;
+  g.clearRect(0, 0, cv.width, cv.height);
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) if (world.walls[y][x]) { g.fillStyle = css("--wall"); g.fillRect(x * c, y * c, c - 1, c - 1); }
+  g.strokeStyle = css("--acc"); g.globalAlpha = 0.25; g.strokeRect((world.pos[1] - 2) * c, (world.pos[0] - 2) * c, 5 * c, 5 * c); g.globalAlpha = 1;
+  g.strokeStyle = css("--acc"); g.lineWidth = 2; g.globalAlpha = 0.5; g.beginPath();
+  world.trail.forEach(([y, x], i) => (i ? g.lineTo : g.moveTo).call(g, x * c + c / 2, y * c + c / 2)); g.stroke(); g.globalAlpha = 1;
+  for (const k of world.res) { const [y, x] = k.split(",").map(Number); g.fillStyle = css("--res"); g.beginPath(); g.arc(x * c + c / 2, y * c + c / 2, c / 4, 0, 7); g.fill(); }
+  g.fillStyle = css("--agent"); g.fillRect(world.pos[1] * c + c * 0.2, world.pos[0] * c + c * 0.2, c * 0.6, c * 0.6);
+}
+function drawHidden(h) {
+  const cv = $("hcv"), g = cv.getContext("2d"), n = h.length, cols = Math.min(64, n), rows = Math.ceil(n / cols), w = cv.width / cols, hh = cv.height / rows;
+  g.clearRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < n; i++) { const v = Math.max(-1, Math.min(1, h[i])); g.fillStyle = v >= 0 ? `rgba(124,196,255,${v})` : `rgba(255,138,122,${-v})`; g.fillRect((i % cols) * w, Math.floor(i / cols) * hh, w - 1, hh - 1); }
+}
+
+// ------------------------------------------------------------------ model
+let model = null, modelName = DATA.model.name;
+function b64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function loadModel(bytes, name) {
+  try { model = GMTR.load(bytes); modelName = name; } catch (e) { alert("Could not load model: " + e.message); return; }
+  const d = model.describe();
+  $("mstats").innerHTML = [["model", name], ["hidden", d.hidden], ["w_ih", d.w_ih], ["w_hh", d.w_hh], ["file bytes", d.file_bytes.toLocaleString()], ["checksum", "SHA-256 verified on load"]]
+    .map(([k, v]) => `<span>${k}</span><span class="mono">${v}</span>`).join("");
+}
+loadModel(b64(DATA.model.b64), DATA.model.name);
+$("file").onchange = async (e) => { const f = e.target.files[0]; if (f) { loadModel(new Uint8Array(await f.arrayBuffer()), f.name); newLayout(); } };
+
+// ------------------------------------------------------------------ live mode
+let world, timer = null, layoutSeed = 1, humanA = null; const tally = { eps: 0, wins: 0, steps: 0 };
+function newLayout() { stop(); layoutSeed = (Math.random() * 2 ** 31) | 0; const L = genLayout(layoutSeed); world = new World(L.walls, L.start, L.res); model && model.reset(); draw($("cv"), world); renderLogits(null); drawHidden(model ? model.h : []); }
+function renderLogits(lg, a) {
+  if (!lg) { $("logits").innerHTML = '<span class="note">—</span>'; return; }
+  const m = Math.max(...lg), e = lg.map((v) => Math.exp(v - m)), z = e.reduce((s, v) => s + v, 0);
+  $("logits").innerHTML = e.map((v, i) => `<div class="logit"><span style="width:44px">${ACT_NAME[i]}${i === a ? " ◀" : ""}</span><div class="bar" style="width:${(v / z * 180).toFixed(0)}px"></div><span class="mono">${(v / z).toFixed(2)}</span></div>`).join("");
+}
+function tick() {
+  if (world.done) { finish(); return; }
+  const drv = $("driver").value; let a;
+  if (drv === "model") { a = model.step(world.obs()); renderLogits(Array.from(model.logits), a); drawHidden(model.h); }
+  else if (drv === "random") a = (Math.random() * 4) | 0;
+  else { if (humanA === null) return; a = humanA; humanA = null; }
+  world.step(a); draw($("cv"), world);
+  if (world.done) finish();
+}
+function finish() { stop(); tally.eps++; tally.wins += world.success ? 1 : 0; tally.steps += world.t; renderTally(); }
+function renderTally() { $("tally").innerHTML = [["episodes", tally.eps], ["all 5 collected", tally.wins], ["mean steps", tally.eps ? (tally.steps / tally.eps).toFixed(1) : "—"], ["note", "simulation, not evidence"]].map(([k, v]) => `<span>${k}</span><span class="mono">${v}</span>`).join(""); }
+function run() { stop(); if (world.done) newLayout(); timer = setInterval(tick, 620 - $("speed").value); $("bRun").textContent = "Pause"; }
+function stop() { if (timer) clearInterval(timer); timer = null; $("bRun").textContent = "Run"; }
+$("bNew").onclick = newLayout; $("bRun").onclick = () => (timer ? stop() : run()); $("bStep").onclick = () => { stop(); tick(); };
+document.addEventListener("keydown", (e) => {
+  const k = { ArrowUp: 0, w: 0, ArrowDown: 1, s: 1, ArrowLeft: 2, a: 2, ArrowRight: 3, d: 3 }[e.key];
+  if (k === undefined || $("driver").value !== "human" || !$("live").classList.contains("on")) return;
+  e.preventDefault(); humanA = k; tick();
+});
+newLayout(); renderTally();
+
+// ------------------------------------------------------------------ replay of real episodes
+DATA.episodes.forEach((ep, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `dev seed ${ep.seed} — ${ep.success ? "success" : "fail"} (${ep.actions.length} steps)`; $("epSel").appendChild(o); });
+let rtimer = null;
+function playEp() {
+  clearInterval(rtimer); const ep = DATA.episodes[$("epSel").value], w = new World(ep.walls, ep.start, ep.res); let t = 0;
+  const upd = () => { $("epInfo").innerHTML = [["dev seed", ep.seed], ["step", `${t} / ${ep.actions.length}`], ["collected", `${w.n0 - w.res.size} / ${w.n0}`], ["recorded outcome", ep.success ? "success" : "fail"], ["source", "Python NumPy runtime"]].map(([k, v]) => `<span>${k}</span><span class="mono">${v}</span>`).join(""); draw($("cv2"), w); };
+  upd(); rtimer = setInterval(() => { if (t >= ep.actions.length) { clearInterval(rtimer); return; } w.step(ep.actions[t++]); upd(); }, 120);
+}
+function checkAll() {
+  const m = GMTR.load(b64(DATA.model.b64)); let mis = 0, steps = 0, eMis = 0, outc = 0;
+  for (const ep of DATA.episodes) {
+    const w = new World(ep.walls, ep.start, ep.res); m.reset(); let bad = false;
+    for (const a of ep.actions) { const p = m.step(w.obs()); steps++; if (p !== a) { mis++; bad = true; } w.step(a); }
+    eMis += bad; if (w.success !== ep.success) outc++;
+  }
+  $("checkOut").innerHTML = `${DATA.episodes.length} episodes, ${steps} steps: <span class="${mis ? "bad" : "ok"}">${mis} action mismatches</span>, ${outc} outcome mismatches`;
+}
+$("bPlay").onclick = playEp; $("bCheck").onclick = checkAll; $("epSel").onchange = playEp;
+
+// ------------------------------------------------------------------ calculators
+function calcP() { const r = +$("pr").value, N = r * (r - 1) / 2; $("pout").innerHTML = [["N = r(r−1)/2", N.toLocaleString()], ["factorised projections", 2 * r], ["ratio N / 2r", (N / (2 * r)).toFixed(2)]].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join(""); }
+function calcB() {
+  const o = +$("bo").value, i = +$("bi").value, rs = [+$("br").value, +$("br2").value].filter((r) => r > 0);
+  const bytes = rs.reduce((s, r) => s + Math.ceil(o * r / 8) + Math.ceil(i * r / 8) + 2 * (o + r + i), 0), dense = o * i;
+  $("bout").innerHTML = [["dense FP32 bytes", (4 * dense).toLocaleString()], ["INT4 row bytes", (Math.ceil(dense / 2) + 2 * o).toLocaleString()], ["binfactor bytes", bytes.toLocaleString()], ["effective bits / weight", (8 * bytes / dense).toFixed(3)], ["vs FP32", (4 * dense / Math.max(1, bytes)).toFixed(1) + "×"]].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+}
+["pr"].forEach((id) => $(id).oninput = calcP); ["bo", "bi", "br", "br2"].forEach((id) => $(id).oninput = calcB); calcP(); calcB();
+
+// ------------------------------------------------------------------ evidence browser (tiny Markdown renderer: headings, tables, lists, code, bold)
+function esc(s) { return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+function inline(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1"); }
+function md(src) {
+  const L = src.split("\n"), out = []; let i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^\s*\|/.test(l) && i + 1 < L.length && /^\s*\|[\s:|-]+\|\s*$/.test(L[i + 1])) {
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+      let h = `<table><tr>${cells(l).map((c) => `<th>${c}</th>`).join("")}</tr>`; i += 2;
+      while (i < L.length && /^\s*\|/.test(L[i])) { h += `<tr>${cells(L[i]).map((c) => `<td>${c}</td>`).join("")}</tr>`; i++; }
+      out.push(h + "</table>"); continue;
+    }
+    if (/^```/.test(l)) { let b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(esc(L[i++])); i++; out.push(`<pre class="mono">${b.join("\n")}</pre>`); continue; }
+    const m = l.match(/^(#{1,4})\s+(.*)/); if (m) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (/^\s*[-*]\s+/.test(l)) { let b = []; while (i < L.length && /^\s*[-*]\s+/.test(L[i])) b.push(`<li>${inline(L[i++].replace(/^\s*[-*]\s+/, ""))}</li>`); out.push(`<ul>${b.join("")}</ul>`); continue; }
+    if (l.trim()) out.push(`<p>${inline(l)}</p>`); i++;
+  }
+  return out.join("\n");
+}
+Object.keys(DATA.docs).forEach((name, i) => { const b = document.createElement("button"); b.className = "b"; b.textContent = name; b.onclick = () => { $("docview").innerHTML = md(DATA.docs[name]); }; $("doclist").appendChild(b); if (i === 0) b.onclick(); });
+</script>
+</body>
+</html>
